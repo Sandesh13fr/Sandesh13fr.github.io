@@ -4,7 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio | Under Development</title>
+
   <style>
+    :root {
+      --carbon-black: #212121;
+      --raspberry: #dd2d4a;
+      --porcelain: #fdfffc;
+      --bright-gold: #f1d302;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -17,38 +25,44 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top, #1e1e2f, #0f0f18);
-      color: #eaeaf0;
+      background: var(--carbon-black);
+      color: var(--porcelain);
       text-align: center;
     }
 
     .container {
-      max-width: 600px;
-      padding: 40px 24px;
-      animation: fadeIn 1.2s ease;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
-    }
-
-    p {
-      font-size: 1.05rem;
-      opacity: 0.85;
-      line-height: 1.6;
-      margin-bottom: 28px;
+      max-width: 620px;
+      padding: 48px 24px;
+      animation: fadeIn 1.1s ease;
     }
 
     .badge {
       display: inline-block;
-      padding: 10px 18px;
+      padding: 10px 22px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 0.9rem;
-      letter-spacing: 0.4px;
-      margin-bottom: 32px;
+      border: 1px solid var(--raspberry);
+      color: var(--raspberry);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 36px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 2.7rem;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 span {
+      color: var(--bright-gold);
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      opacity: 0.9;
+      margin-bottom: 40px;
     }
 
     footer {
@@ -59,7 +73,7 @@
     @keyframes fadeIn {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
@@ -68,18 +82,22 @@
     }
   </style>
 </head>
+
 <body>
   <div class="container">
-    <div class="badge">🚧 Development in Progress</div>
-    <h1>Portfolio Coming Soon</h1>
+    <div class="badge">🚧Development in Progress</div>
+
+    <h1>
+      Portfolio <span>Coming Soon</span>
+    </h1>
+
     <p>
-      This space is currently under construction while I design, build,
-      break, fix, and polish things behind the scenes.
-      <br /><br />
-      Check back soon. Future-me is working on it.
+      This site is currently under construction.<br />
+      Good things take time.
     </p>
+
     <footer>
-      © 2025 • Built with patience and caffeine
+      © 2025 · Sandesh Dawkhar
     </footer>
   </div>
 </body>
