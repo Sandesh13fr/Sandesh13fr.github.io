@@ -1,10 +1,17 @@
-/** @type {import('next').NextConfig} */
+/** @type {import(''next'').NextConfig} */
 const nextConfig = {
-  output: 'export',
+  pageExtensions: ["js", "ts", "tsx"],
   images: {
-    unoptimized: true,
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "i.scdn.co", port: "", pathname: "/image/**" },
+      { protocol: "https", hostname: "cdn.discordapp.com" },
+      { protocol: "https", hostname: "avatars.githubusercontent.com" },
+      { protocol: "https", hostname: "github.com" }
+    ],
+    formats: ["image/webp"]
   },
-  trailingSlash: true,
+  reactStrictMode: true
 };
 
 export default nextConfig;
