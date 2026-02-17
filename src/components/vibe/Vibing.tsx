@@ -21,10 +21,10 @@ import { useEffect, useRef, useState } from "react";
 
 const audioFiles = [
   "/audio/song1.mp3",
-  "/audio/song2.mp3",
-  "/audio/song3.mp3",
-  "/audio/song4.mp3",
-  "/audio/song5.mp3",
+  // "/audio/song2.mp3",
+  // "/audio/song3.mp3",
+  // "/audio/song4.mp3",
+  // "/audio/song5.mp3",
 ];
 
 const cyclingImages = [

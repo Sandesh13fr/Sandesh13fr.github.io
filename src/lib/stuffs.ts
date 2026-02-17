@@ -1,4 +1,5 @@
-import { SiCounterstrike, SiEpicgames, SiPubg, SiRiotgames, SiValorant } from "react-icons/si";
+import { SiCounterstrike, SiPubg , SiValorant } from "react-icons/si";
+import { GiMagicLamp ,GiKite , GiBirdClaw  } from "react-icons/gi";
 
 
 export interface MediaLink {
@@ -9,23 +10,29 @@ export interface MediaLink {
 }
 
 export const SPOTIFY_PLAYLIST = {
-  name: "Beats Bhaji",
-  url: "https://open.spotify.com/playlist/6SA2ewE9zRvgeRcLFgP5cK",
-  cover: "/images/GurrenLagaan.jpg",
+  name: "Notion",
+  url: "https://music.youtube.com/watch?v=3vEiqil5d3Q&si=-mEKAFeveHuP0rkp",
+  cover: "/images/Notion.png",
 };
 
 export const YOUTUBE_PLAYLISTS: MediaLink[] = [
   {
-    title: "Monologue",
-    url: "https://www.youtube.com/playlist?list=PLl3J1N6NlmXWHeypuizVBSPTR4K7o__Pr",
-    description: "a monologue by sadman bhai on life, philosophy, and perception.",
-    cover: "/images/yt-playlist.jpg",
+    title: "TH3 C4LC1F13D",
+    url: "https://youtube.com/playlist?list=PLZPDCfb4dKf7_OArmdhHyWDPXHsnoVbB0&si=vVLkq0Wq_2Ex1DeQ",
+    description: "A playlist curated by me which is related to mathematcial music & stuff...",
+    cover: "/images/thumbnail.png",
+  },
+  {
+    title: "ScienceClic",
+    url: "https://youtube.com/playlist?list=PLu7cY2CPiRjWOHDag_zK58Mdv3W2zFnUv&si=f-L_YKwjGSlV5X-z",
+    description: "Stuff by ScienceClic on Space & stuff🛰️",
+    cover: "/images/thumbnail2.png",
   },
 ];
 
-export const GAMES = [
-  { name: "VALORANT", icon: SiValorant },
-  { name: "CS2", icon: SiCounterstrike },
+export const BOOKS = [
+  { name: "The Alchemist", icon: GiMagicLamp },
+  { name: "The Kite Runner", icon: GiKite },
 
-  { name: "PUBG PC", icon: SiPubg },
+  { name: "To kill a mockingbird", icon: GiBirdClaw },
 ];

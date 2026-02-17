@@ -44,11 +44,10 @@ export function Hero() {
               /contact
             </Link>
             <Link
-              target="_blank"
-              href="/gist"
+              href="/bookmarks"
               className="hover:text-primary transition-colors underline decoration-wavy underline-offset-4 lowercase"
             >
-              /gist
+              /bookmarks
             </Link>
           </nav>
 

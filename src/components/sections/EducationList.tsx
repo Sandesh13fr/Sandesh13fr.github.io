@@ -13,7 +13,7 @@ export function EducationList() {
       <div className="flex flex-col gap-4">
         {EDUCATION.map((item, idx) => (
           <div key={idx} className="flex items-start gap-3 md:gap-4 rounded-lg">
-            <div className="relative h-10 w-10 md:h-12 md:w-12 flex-shrink-0">
+            <div className="relative h-10 w-10 md:h-12 md:w-12 flex-shrink-0 bg-white rounded-md">
               <Image
                 src={item.logo}
                 alt={item.institution}

@@ -2,7 +2,7 @@
 
 import { MalData, TraktStats } from "@/app/api/stuffs/api";
 import Return from "@/components/ui/Return";
-import { GAMES, SPOTIFY_PLAYLIST, YOUTUBE_PLAYLISTS } from "@/lib/stuffs";
+import { BOOKS, SPOTIFY_PLAYLIST, YOUTUBE_PLAYLISTS } from "@/lib/stuffs";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -10,14 +10,14 @@ import {
   Clock,
   ExternalLink,
   Film,
-  Gamepad2,
+  LibraryBig ,
   Play,
   PlayCircle,
   Tv,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { SiMyanimelist, SiSpotify, SiYoutube } from "react-icons/si";
+import { SiMyanimelist, SiYoutubemusic, SiYoutube } from "react-icons/si";
 
 interface StuffsGridProps {
   trakt: TraktStats | null;
@@ -60,8 +60,7 @@ export function StuffsGrid({ trakt, mal }: StuffsGridProps) {
             stuffs
           </h1>
           <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
-            statistically proving i have no life. here is the data on how i fry
-            my dopamine receptors.
+            Stuff that intrigues me, or am interested in.🙂
           </p>
         </motion.div>
       </div>
@@ -160,18 +159,18 @@ export function StuffsGrid({ trakt, mal }: StuffsGridProps) {
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <SiSpotify className="w-8 h-8 text-[#1DB954]" />
+                    <SiYoutubemusic className="w-8 h-8 text-[#FF0000]" />
                   </div>
                 </div>
 
                 <div className="flex-1 min-w-0 py-2">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold text-[#1DB954] uppercase tracking-widest">
+                    <span className="text-[10px] font-bold text-[#FF0000] uppercase tracking-widest">
                       On Repeat
                     </span>
                     <ExternalLink className="w-3.5 h-3.5 text-muted-foreground opacity-50 group-hover:opacity-100 transition-opacity" />
                   </div>
-                  <h3 className="text-xl font-bold text-foreground leading-tight group-hover:text-[#1DB954] transition-colors line-clamp-2">
+                  <h3 className="text-xl font-bold text-foreground leading-tight group-hover:text-[#FF0000] transition-colors line-clamp-2">
                     {SPOTIFY_PLAYLIST.name}
                   </h3>
 
@@ -251,17 +250,17 @@ export function StuffsGrid({ trakt, mal }: StuffsGridProps) {
 
         <motion.div variants={item} className="md:col-span-2 pt-8">
           <div className="flex items-center gap-3 mb-6">
-            <Gamepad2 className="w-5 h-5 text-primary" />
+            <LibraryBig  className="w-5 h-5 text-primary" />
             <div>
-              <h3 className="text-sm font-medium leading-none">Games I Play</h3>
+              <h3 className="text-sm font-medium leading-none">GoodReads</h3>
               <p className="text-xs text-muted-foreground mt-0.5">
-                where my elo goes to die
+                Atleast Once...
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {GAMES.map((game) => (
+            {BOOKS.map((game) => (
               <div
                 key={game.name}
                 className="flex items-center gap-3 p-4 rounded-lg border border-border/40 bg-card/20 hover:bg-card/40 transition-colors"
