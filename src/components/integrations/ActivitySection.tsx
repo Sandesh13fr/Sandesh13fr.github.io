@@ -69,15 +69,26 @@ export function ActivitySection({ initialActivity }: ActivitySectionProps) {
     return () => clearInterval(timer);
   }, [activity?.data?.startTimestamp]);
 
-  if (!activity || !activity.isActive || !activity.data) return null;
+  if (!activity || !activity.isActive || !activity.data) {
+    return (
+      <section className="mb-10" aria-label="Live activity">
+        <p className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
+          activity
+        </p>
+        <p className="text-xs text-muted-foreground pl-1 md:pl-0">
+          Live Discord activity appears here when available.
+        </p>
+      </section>
+    );
+  }
 
   const data = activity.data;
 
   return (
     <section className="mb-10">
-      <h2 className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
+      <p className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
         activity
-      </h2>
+      </p>
 
       <div className="flex flex-wrap items-center gap-3 text-xs md:text-sm text-muted-foreground">
         {data.largeImage && (
@@ -86,6 +97,7 @@ export function ActivitySection({ initialActivity }: ActivitySectionProps) {
               src={data.largeImage}
               alt=""
               fill
+              sizes="40px"
               className="object-cover"
               unoptimized
             />

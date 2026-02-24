@@ -59,8 +59,9 @@ export function Hero() {
         <div className="absolute inset-0 z-10 bg-gradient-to-b from-transparent via-background/20 to-background" />
         <Image
           src={BANNER_IMAGE}
-          alt="banner"
+          alt="Abstract banner artwork on Sandesh Dawkhars portfolio"
           fill
+          sizes="(max-width: 768px) 100vw, 704px"
           className="object-fit transition-transform duration-700 hover:scale-105 opacity-90 grayscale-[0.1]"
           priority
         />
@@ -74,8 +75,9 @@ export function Hero() {
           >
             <Image
               src="/avatar/avatar-full.png"
-              alt="Sandesh Dawkhar"
+              alt="Portrait of Sandesh Dawkhar, software engineer"
               fill
+              sizes="(max-width: 768px) 80px, 96px"
               className="object-cover"
               priority
             />
@@ -96,7 +98,7 @@ export function Hero() {
         >
           <div className="flex items-center gap-3 mb-3">
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-              Sandesh P. Dawkhar
+              Sandesh Dawkhar
             </h1>
             <Leaf className="w-5 h-5 text-success fill-success/10 -rotate-12" />
           </div>
@@ -114,7 +116,7 @@ export function Hero() {
           </div>
 
           <p className="text-sm text-muted-foreground mb-3">
-            Mumbai, India • sandeshdawkhar13@gmail.com
+            Mumbai, India | sandeshdawkhar13@gmail.com
           </p>
 
           <div className="mb-6 mt-2">

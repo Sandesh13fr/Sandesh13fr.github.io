@@ -85,7 +85,9 @@ export default function ResumeViewer() {
         <div className="absolute inset-0 flex items-center justify-center bg-secondary/5 -z-10">
           <span className="animate-pulse text-muted-foreground text-sm flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-primary/50 animate-ping" />
-            loading document...
+            <span className="sr-only" aria-live="polite">
+              Loading document
+            </span>
           </span>
         </div>
 

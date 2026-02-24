@@ -7,7 +7,7 @@ export function EducationList() {
   return (
     <section className="mb-16 mt-8">
       <h2 className="text-sm font-mono text-muted-foreground mb-4 uppercase tracking-wider pl-1 md:pl-0">
-        // education
+        Education
       </h2>
 
       <div className="flex flex-col gap-4">

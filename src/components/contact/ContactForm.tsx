@@ -74,6 +74,8 @@ export default function ContactForm() {
         noValidate
         className="w-full max-w-lg flex flex-col gap-6"
       >
+        <h1 className="sr-only">Contact Sandesh Dawkhar</h1>
+
         <BotMessage delay={0.1}>
           hello. i&apos;m listening. who is this?
         </BotMessage>

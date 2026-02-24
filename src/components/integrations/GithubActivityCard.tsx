@@ -2,6 +2,7 @@
 
 import { CustomScrollArea } from "@/components/common/CustomScrollArea";
 import { motion } from "framer-motion";
+import { Loader2 } from "lucide-react";
 import useSWR from "swr";
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json());
@@ -54,12 +55,15 @@ export function GithubActivityCard() {
   if (error || !calendar || !calendar.weeks) {
     return (
       <section className="mb-6">
-        <h2 className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
+        <p className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
           github activity
-        </h2>
-        <p className="text-xs text-muted-foreground">
-          {error ? "skill issue loading data." : "loading activity..."}
         </p>
+        <p className="sr-only" aria-live="polite">
+          Loading GitHub activity
+        </p>
+        <div className="h-4 flex items-center">
+          <Loader2 className="w-3.5 h-3.5 animate-spin text-muted-foreground/60" />
+        </div>
       </section>
     );
   }
@@ -86,9 +90,9 @@ export function GithubActivityCard() {
 
   return (
     <section className="mb-0 w-full">
-      <h2 className="text-sm font-mono text-muted-foreground mb-3 uppercase tracking-wider pl-1 md:pl-0">
+      <p className="text-sm font-mono text-muted-foreground mb-3 uppercase tracking-wider pl-1 md:pl-0">
         // github activity
-      </h2>
+      </p>
 
       <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 md:gap-2 mb-3 text-xs md:text-sm">
         <p className="text-muted-foreground pl-1 md:pl-0">

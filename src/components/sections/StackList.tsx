@@ -23,7 +23,7 @@ export function StackList() {
   return (
     <section className="mb-16 w-full">
       <h2 className="text-sm font-mono text-muted-foreground mb-6 uppercase tracking-wider pl-1 md:pl-0">
-        // stack
+        Tech Stack
       </h2>
 
       <motion.div

@@ -1,0 +1,1094 @@
+﻿diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 06ea975..68f5386 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,8 +1,7 @@
+ import "./globals.css";
+ 
+ import { Providers } from "@/components/layout/Providers";
+-import { InitialSplash } from "@/components/common/InitialSplash";
+-import { constructMetadata } from "@/lib/site-config";
++import { constructMetadata, siteConfig } from "@/lib/site-config";
+ import { GeistMono } from "geist/font/mono";
+ import type { Metadata, Viewport } from "next";
+ import { Analytics } from "@vercel/analytics/next"
+@@ -14,13 +13,19 @@ export const viewport: Viewport = {
+   ],
+ };
+ 
+-export const metadata: Metadata = constructMetadata({
+-  title: "Sandesh13fr Portfolio",
++const rootMetadata = constructMetadata({
++  title: "Sandesh Dawkhar - Software Engineer Portfolio",
+   description:
+-    "Full-stack engineer focused on scalable backend systems, modern frontend interfaces, and automation workflows.",
++    "Portfolio of Sandesh Dawkhar, software engineer focused on full-stack product development and technical SEO.",
++  pathname: "/",
+   icons: "/favicon.ico",
+ });
+ 
++export const metadata: Metadata = {
++  ...rootMetadata,
++  metadataBase: new URL(siteConfig.url),
++};
++
+ export default function RootLayout({
+   children,
+ }: {
+@@ -32,7 +37,7 @@ export default function RootLayout({
+         className={`${GeistMono.className} bg-background text-foreground antialiased selection:bg-primary/20`}
+       >
+         <Providers>
+-          <InitialSplash>{children}</InitialSplash>
++          {children}
+         </Providers>
+         <Analytics />
+       </body>
+diff --git a/src/app/loading.tsx b/src/app/loading.tsx
+index 073b7df..0a105e1 100644
+--- a/src/app/loading.tsx
++++ b/src/app/loading.tsx
+@@ -1,5 +1,14 @@
+-import { HelloLoader } from "@/components/common/HelloLoader";
+-
+ export default function Loading() {
+-  return <HelloLoader />;
++  return (
++    <div className="mx-auto max-w-[44rem] px-6 py-10 md:py-16" aria-live="polite">
++      <p className="sr-only">Loading page content</p>
++      <div className="h-8 w-2/3 rounded-md bg-card/40 animate-pulse" />
++      <div className="mt-4 h-4 w-full rounded-md bg-card/30 animate-pulse" />
++      <div className="mt-2 h-4 w-5/6 rounded-md bg-card/30 animate-pulse" />
++      <div className="mt-8 grid grid-cols-1 gap-3">
++        <div className="h-20 rounded-lg bg-card/30 animate-pulse" />
++        <div className="h-20 rounded-lg bg-card/30 animate-pulse" />
++      </div>
++    </div>
++  );
+ }
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index f27262c..c8d8823 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -9,25 +9,67 @@ import { GithubActivityCard } from "@/components/integrations/GithubActivityCard
+ import { Footer } from "@/components/layout/Footer";
+ 
+ import { constructMetadata } from "@/lib/site-config";
++import Link from "next/link";
+ 
+ export const metadata = constructMetadata({
+-  title: "Sandesh13fr Portfolio",
++  title: "Sandesh Dawkhar \u2013 Software Engineer Portfolio (MERN/FARM)",
+   description:
+-    "Full-stack engineer building end-to-end products with MERN and FARM stacks.",
++    "Full-stack engineer building scalable web apps with MERN/FARM, FastAPI, PostgreSQL & Docker. View projects, experience, and contact.",
++  pathname: "/",
+ });
+ 
+ export const revalidate = 60;
+ 
+ export default function Home() {
++  const personSchema = {
++    "@context": "https://schema.org",
++    "@type": "Person",
++    name: "Sandesh Dawkhar",
++    jobTitle: "Software Engineer",
++    url: "https://www.sandesh13fr.me/",
++    sameAs: ["https://github.com/Sandesh13fr/", "https://www.linkedin.com/"],
++    address: {
++      "@type": "PostalAddress",
++      addressLocality: "Mumbai",
++      addressCountry: "IN",
++    },
++  };
++
++  const websiteSchema = {
++    "@context": "https://schema.org",
++    "@type": "WebSite",
++    name: "Sandesh Dawkhar Portfolio",
++    url: "https://www.sandesh13fr.me/",
++  };
++
+   return (
+     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20">
++      <script
++        type="application/ld+json"
++        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
++      />
++      <script
++        type="application/ld+json"
++        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
++      />
+       <Container>
+         <Hero />
+         <ActivitySection />
+         <ExperienceList />
+-        <EducationList />
+-        <StackList />
+         <ProjectList />
++        <section className="mb-16" aria-label="Writing">
++          <p className="text-sm text-muted-foreground">
++            Writing:{" "}
++            <Link
++              href="/blog/software-engineer-portfolio-checklist"
++              className="text-primary hover:underline underline-offset-4"
++            >
++              Software Engineer Portfolio Checklist
++            </Link>
++          </p>
++        </section>
++        <StackList />
++        <EducationList />
+         <GithubActivityCard />
+         <Footer />
+       </Container>
+diff --git a/src/app/resume/page.tsx b/src/app/resume/page.tsx
+index 79ab61c..91a1e75 100644
+--- a/src/app/resume/page.tsx
++++ b/src/app/resume/page.tsx
+@@ -1,11 +1,147 @@
+-import ResumeViewer from "@/components/ui/ResumeViewer";
++import { Container } from "@/components/common/Container";
++import Return from "@/components/ui/Return";
++import {
++  EDUCATION,
++  EXPERIENCE,
++  PROJECTS,
++  RESUME_PDF_URL,
++  RESUME_VIEW_URL,
++  STACK,
++} from "@/lib/config";
+ import { constructMetadata } from "@/lib/site-config";
++import Link from "next/link";
+ 
+ export const metadata = constructMetadata({
+-  title: "Resume",
+-  description: "Education, experience, projects, and technical profile.",
++  title: "Sandesh Dawkhar Resume | Software Engineer (Full-Stack)",
++  description:
++    "View and download Sandesh Dawkhars software engineer resume. Full-stack (MERN/FARM), FastAPI, PostgreSQL, Docker, and automation.",
++  pathname: "/resume",
+ });
+ 
+ export default function ResumePage() {
+-  return <ResumeViewer />;
++  return (
++    <Container className="space-y-10">
++      <Return />
++
++      <header className="space-y-4">
++        <h1 className="text-2xl md:text-3xl font-medium tracking-tight text-foreground">
++          Sandesh Dawkhar Resume
++        </h1>
++        <p className="text-sm text-muted-foreground max-w-2xl">
++          Full-stack software engineer focused on scalable backend services,
++          practical frontend systems, and production-ready web applications.
++        </p>
++        <div className="flex flex-wrap gap-3">
++          <a
++            href={RESUME_PDF_URL}
++            target="_blank"
++            rel="noopener noreferrer"
++            className="inline-flex items-center rounded-lg border border-border/60 px-3 py-2 text-sm text-foreground hover:border-primary/50 hover:text-primary transition-colors"
++          >
++            Download Resume PDF
++          </a>
++          <a
++            href={RESUME_VIEW_URL}
++            target="_blank"
++            rel="noopener noreferrer"
++            className="inline-flex items-center rounded-lg border border-border/60 px-3 py-2 text-sm text-foreground hover:border-primary/50 hover:text-primary transition-colors"
++          >
++            Open Resume PDF
++          </a>
++        </div>
++      </header>
++
++      <section className="space-y-4" aria-labelledby="resume-experience">
++        <h2
++          id="resume-experience"
++          className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
++        >
++          Experience
++        </h2>
++        <div className="space-y-5">
++          {EXPERIENCE.map((item) => (
++            <article key={`${item.company}-${item.date}`} className="space-y-1">
++              <h3 className="text-base font-medium text-foreground">
++                {item.role} - {item.company}
++              </h3>
++              <p className="text-xs text-muted-foreground">{item.date}</p>
++              <p className="text-sm text-muted-foreground leading-relaxed">
++                {item.description}
++              </p>
++            </article>
++          ))}
++        </div>
++      </section>
++
++      <section className="space-y-4" aria-labelledby="resume-education">
++        <h2
++          id="resume-education"
++          className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
++        >
++          Education
++        </h2>
++        <div className="space-y-3">
++          {EDUCATION.map((item) => (
++            <article key={item.institution} className="space-y-1">
++              <h3 className="text-base font-medium text-foreground">
++                {item.degree}
++              </h3>
++              <p className="text-sm text-muted-foreground">{item.institution}</p>
++              <p className="text-xs text-muted-foreground">{item.period}</p>
++            </article>
++          ))}
++        </div>
++      </section>
++
++      <section className="space-y-4" aria-labelledby="resume-projects">
++        <h2
++          id="resume-projects"
++          className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
++        >
++          Selected Projects
++        </h2>
++        <ul className="space-y-3 text-sm text-muted-foreground">
++          {PROJECTS.slice(0, 4).map((project) => (
++            <li key={project.name}>
++              <span className="font-medium text-foreground">{project.name}</span>
++              <span>: {project.tagline} </span>
++              {project.detailPath ? (
++                <Link href={project.detailPath} className="text-primary hover:underline">
++                  View details
++                </Link>
++              ) : (
++                <a
++                  href={project.url}
++                  target="_blank"
++                  rel="noopener noreferrer"
++                  className="text-primary hover:underline"
++                >
++                  View project
++                </a>
++              )}
++            </li>
++          ))}
++        </ul>
++      </section>
++
++      <section className="space-y-4" aria-labelledby="resume-stack">
++        <h2
++          id="resume-stack"
++          className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
++        >
++          Technical Stack
++        </h2>
++        <ul className="flex flex-wrap gap-2 text-xs text-muted-foreground">
++          {STACK.map((item) => (
++            <li
++              key={item.name}
++              className="rounded-md border border-border/50 px-2 py-1"
++            >
++              {item.name}
++            </li>
++          ))}
++        </ul>
++      </section>
++    </Container>
++  );
+ }
+diff --git a/src/app/ty/page.tsx b/src/app/ty/page.tsx
+index 1c8348b..ad6e2c7 100644
+--- a/src/app/ty/page.tsx
++++ b/src/app/ty/page.tsx
+@@ -1,10 +1,12 @@
+-import { Metadata } from "next";
++import { constructMetadata } from "@/lib/site-config";
+ import ThankYouContent from "../../components/ui/ThankYouContent";
+ 
+-export const metadata: Metadata = {
+-  title: "Thank You 💚",
+-};
++export const metadata = constructMetadata({
++  title: "Thank You | Sandesh Dawkhar",
++  description: "Thanks for connecting with Sandesh Dawkhar.",
++  pathname: "/ty",
++});
+ 
+ export default function ThankYouPage() {
+   return <ThankYouContent />;
+-}
+\ No newline at end of file
++}
+diff --git a/src/app/what/page.tsx b/src/app/what/page.tsx
+index cca3338..ce28681 100644
+--- a/src/app/what/page.tsx
++++ b/src/app/what/page.tsx
+@@ -2,10 +2,17 @@ import { constructMetadata } from "@/lib/site-config";
+ import Vibing from "../../components/vibe/Vibing";
+ 
+ export const metadata = constructMetadata({
+-  title: "slide to vibe",
+-  description: "monke see. monke listen. vibes unlocked.",
++  title: "What Im Doing | Sandesh Dawkhar",
++  description:
++    "What Sandesh is building, learning, and exploring—projects, experiments, and updates.",
++  pathname: "/what",
+ });
+ 
+ export default function WhatPage() {
+-  return <Vibing />;
++  return (
++    <>
++      <h1 className="sr-only">What Im Doing</h1>
++      <Vibing />
++    </>
++  );
+ }
+diff --git a/src/components/common/HelloLoader.tsx b/src/components/common/HelloLoader.tsx
+index 14c040f..c6cbeb7 100644
+--- a/src/components/common/HelloLoader.tsx
++++ b/src/components/common/HelloLoader.tsx
+@@ -1,25 +1,15 @@
+ "use client";
+ 
+-import { AnimatePresence, motion } from "framer-motion";
++import { motion } from "framer-motion";
+ import Image from "next/image";
+-import { useEffect, useState } from "react";
+-
+-const HELLOS = ["hello", "স্বাগতম", "hola", "नमस्ते", "bonjour"];
++import { Loader2 } from "lucide-react";
+ 
+ export function HelloLoader() {
+-  const [index, setIndex] = useState(0);
+-
+-  useEffect(() => {
+-    const id = setInterval(() => {
+-      setIndex((prev) => (prev + 1) % HELLOS.length);
+-    }, 250);
+-    return () => clearInterval(id);
+-  }, []);
+-
+-  const current = HELLOS[index];
+-
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background cursor-wait">
++    <div
++      className="fixed inset-0 z-50 flex items-center justify-center bg-background cursor-wait"
++      aria-hidden="true"
++    >
+       <div className="flex items-center gap-4 md:gap-6">
+         <motion.div
+           initial={{ opacity: 0, scale: 0.8 }}
+@@ -28,30 +18,16 @@ export function HelloLoader() {
+         >
+           <Image
+             src="/avatar/avatar.png"
+-            alt="loading..."
++            alt="Loading avatar icon"
+             fill
+             className="object-contain"
+             priority
+           />
+         </motion.div>
+ 
+-        <div className="min-w-[140px]">
+-          <AnimatePresence mode="wait">
+-            <motion.h1
+-              key={current}
+-              initial={{ opacity: 0, y: 5 }}
+-              animate={{ opacity: 1, y: 0 }}
+-              exit={{ opacity: 0, y: -5 }}
+-              transition={{ duration: 0.2 }}
+-              className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground"
+-              style={{
+-                fontFamily:
+-                  '"Pacifico", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+-              }}
+-            >
+-              {current}
+-            </motion.h1>
+-          </AnimatePresence>
++        <div className="inline-flex items-center gap-2 text-muted-foreground">
++          <Loader2 className="h-5 w-5 animate-spin" />
++          <span className="text-sm font-medium">Loading</span>
+         </div>
+       </div>
+     </div>
+diff --git a/src/components/integrations/ActivitySection.tsx b/src/components/integrations/ActivitySection.tsx
+index 0ec79ca..1191a32 100644
+--- a/src/components/integrations/ActivitySection.tsx
++++ b/src/components/integrations/ActivitySection.tsx
+@@ -69,15 +69,26 @@ export function ActivitySection({ initialActivity }: ActivitySectionProps) {
+     return () => clearInterval(timer);
+   }, [activity?.data?.startTimestamp]);
+ 
+-  if (!activity || !activity.isActive || !activity.data) return null;
++  if (!activity || !activity.isActive || !activity.data) {
++    return (
++      <section className="mb-10" aria-label="Live activity">
++        <p className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
++          activity
++        </p>
++        <p className="text-xs text-muted-foreground pl-1 md:pl-0">
++          Live Discord activity appears here when available.
++        </p>
++      </section>
++    );
++  }
+ 
+   const data = activity.data;
+ 
+   return (
+     <section className="mb-10">
+-      <h2 className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
++      <p className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
+         activity
+-      </h2>
++      </p>
+ 
+       <div className="flex flex-wrap items-center gap-3 text-xs md:text-sm text-muted-foreground">
+         {data.largeImage && (
+@@ -86,6 +97,7 @@ export function ActivitySection({ initialActivity }: ActivitySectionProps) {
+               src={data.largeImage}
+               alt=""
+               fill
++              sizes="40px"
+               className="object-cover"
+               unoptimized
+             />
+diff --git a/src/components/integrations/NowPlaying.tsx b/src/components/integrations/NowPlaying.tsx
+index 8088dbe..720030e 100644
+--- a/src/components/integrations/NowPlaying.tsx
++++ b/src/components/integrations/NowPlaying.tsx
+@@ -40,8 +40,11 @@ export default function NowPlaying() {
+         >
+           {!data ? (
+             <div className="flex items-center gap-2 text-sm text-muted-foreground">
+-              <Loader2 className="w-4 h-4 animate-spin" />
+-              <span>loading spotify...</span>
++              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
++              <span aria-live="polite">Music status updates after page load.</span>
++              <span className="sr-only">
++                Loading Spotify status
++              </span>
+             </div>
+           ) : data.isPlaying ? (
+             <div className="flex items-center gap-3 text-muted-foreground">
+@@ -96,7 +99,7 @@ export default function NowPlaying() {
+                 viewBox="0 0 24 24"
+                 fill="#212121"
+               >
+-                <g fill="#A3AAC2" fillRule="evenodd" clip-rule="evenodd">
++                <g fill="#A3AAC2" fillRule="evenodd" clipRule="evenodd">
+                   <path d="M8.217 8.286C9.265 7.254 10.514 6.743 12 6.743s2.735.51 3.783 1.543s1.562 2.258 1.562 3.714s-.514 2.68-1.562 3.713s-2.297 1.543-3.783 1.543s-2.735-.51-3.783-1.543S6.655 13.455 6.655 12s.514-2.682 1.562-3.714m6.977 3.715L10 14.91V9.088z" />
+                   <path d="M19.071 18.966Q22.001 16.08 22 12q0-4.081-2.929-6.967Q16.141 2.147 12 2.147T4.929 5.033T2 12q0 4.08 2.929 6.966q2.93 2.886 7.071 2.886q4.142 0 7.071-2.886M12 5.433c-1.827 0-3.407.644-4.702 1.92C6.002 8.63 5.345 10.19 5.345 12c0 1.809.657 3.37 1.953 4.646c1.295 1.276 2.874 1.92 4.702 1.92s3.407-.644 4.702-1.92c1.296-1.276 1.953-2.837 1.953-4.646c0-1.81-.657-3.37-1.953-4.647c-1.295-1.276-2.875-1.92-4.702-1.92" />
+                 </g>
+diff --git a/src/components/layout/Footer.tsx b/src/components/layout/Footer.tsx
+index 4e16389..e2eb92d 100644
+--- a/src/components/layout/Footer.tsx
++++ b/src/components/layout/Footer.tsx
+@@ -57,7 +57,7 @@ export function Footer() {
+             >
+               <Image
+                 src="/avatar/avatar.png"
+-                alt="loading..."
++                alt="Loading scheduler"
+                 fill
+                 className="object-contain"
+                 priority
+@@ -70,72 +70,81 @@ export function Footer() {
+       <footer className="mt-12 pb-8 pt-8 border-t border-border/40 text-sm text-muted-foreground font-mono">
+         <div className="flex flex-col gap-6">
+           <div className="space-y-2">
+-            <h3 className="text-foreground font-medium text-base tracking-tight">
+-              Have a project in mind?
+-            </h3>
++            <h2 className="text-foreground font-medium text-base tracking-tight">
++              Contact
++            </h2>
+             <p className="text-muted-foreground/80 max-w-md leading-relaxed">
+-              I&apos;m always open to discussing new opportunities, crazy ideas,
+-              or just chatting about tech.
++              Have a project in mind? I&apos;m always open to discussing new
++              opportunities, crazy ideas, or just chatting about tech.
+             </p>
+           </div>
+ 
+           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+-            <motion.button
+-              onClick={() => setIsCalLoading(true)}
+-              data-cal-link={calLink}
+-              data-cal-config='{"layout":"month_view","hideEventTypeDetails":true}'
+-              initial="initial"
+-              whileHover="hover"
+-              whileTap="tap"
+-              className="
+-                group relative flex items-center overflow-hidden
+-                h-12 pl-2 pr-5 w-fit
+-                bg-card hover:bg-primary/5 
+-                border border-border hover:border-primary/50
+-                rounded-lg 
+-                transition-all duration-300
+-                cursor-pointer
+-                shadow-sm
+-              "
+-            >
+-              <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-md mr-3">
+-                <Image
+-                  src="/avatar/avatar.png"
+-                  alt="Sandesh Dawkhar"
+-                  width={60}
+-                  height={60}
+-                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-in-out group-hover:opacity-0"
+-                />
+-                <Image
+-                  src="/avatar/avatar-fill.png"
+-                  alt="Sandesh Dawkhar"
+-                  width={60}
+-                  height={60}
+-                  className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100"
+-                />
+-              </div>
++            <div className="flex flex-wrap items-center gap-3">
++              <Link
++                href="/contact"
++                className="inline-flex items-center rounded-lg border border-border/60 px-3 py-2 text-sm text-foreground hover:border-primary/50 hover:text-primary transition-colors"
++              >
++                Contact me via form
++              </Link>
++
++              <motion.button
++                onClick={() => setIsCalLoading(true)}
++                data-cal-link={calLink}
++                data-cal-config='{"layout":"month_view","hideEventTypeDetails":true}'
++                initial="initial"
++                whileHover="hover"
++                whileTap="tap"
++                className="
++                  group relative flex items-center overflow-hidden
++                  h-12 pl-2 pr-5 w-fit
++                  bg-card hover:bg-primary/5 
++                  border border-border hover:border-primary/50
++                  rounded-lg 
++                  transition-all duration-300
++                  cursor-pointer
++                  shadow-sm
++                "
++              >
++                <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-md mr-3">
++                  <Image
++                    src="/avatar/avatar.png"
++                    alt="Sandesh Dawkhar"
++                    width={60}
++                    height={60}
++                    className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-in-out group-hover:opacity-0"
++                  />
++                  <Image
++                    src="/avatar/avatar-fill.png"
++                    alt="Sandesh Dawkhar"
++                    width={60}
++                    height={60}
++                    className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100"
++                  />
++                </div>
+ 
+-              <div className="flex items-center">
+-                <motion.div
+-                  variants={{
+-                    initial: { width: 0, opacity: 0, marginRight: 0 },
+-                    hover: { width: "auto", opacity: 1, marginRight: 8 },
+-                  }}
+-                  transition={{ duration: 0.3, ease: "easeOut" }}
+-                  className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap"
+-                >
+-                  <Plus className="w-3.5 h-3.5 text-primary" />
+-                  <div className="h-5 px-1.5 rounded-sm bg-background border border-border flex items-center justify-center">
+-                    <span className="text-[10px] font-medium text-foreground">
+-                      You
+-                    </span>
+-                  </div>
+-                </motion.div>
+-                <span className="text-[15px] font-medium text-foreground group-hover:text-primary transition-colors">
+-                  Schedule a chat
+-                </span>
+-              </div>
+-            </motion.button>
++                <div className="flex items-center">
++                  <motion.div
++                    variants={{
++                      initial: { width: 0, opacity: 0, marginRight: 0 },
++                      hover: { width: "auto", opacity: 1, marginRight: 8 },
++                    }}
++                    transition={{ duration: 0.3, ease: "easeOut" }}
++                    className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap"
++                  >
++                    <Plus className="w-3.5 h-3.5 text-primary" />
++                    <div className="h-5 px-1.5 rounded-sm bg-background border border-border flex items-center justify-center">
++                      <span className="text-[10px] font-medium text-foreground">
++                        You
++                      </span>
++                    </div>
++                  </motion.div>
++                  <span className="text-[15px] font-medium text-foreground group-hover:text-primary transition-colors">
++                    Schedule a chat
++                  </span>
++                </div>
++              </motion.button>
++            </div>
+ 
+             <Link
+               href="https://github.com/Sandesh13fr/Sandesh13fr.github.io"
+diff --git a/src/components/layout/Hero.tsx b/src/components/layout/Hero.tsx
+index 83b1c7c..bead22e 100644
+--- a/src/components/layout/Hero.tsx
++++ b/src/components/layout/Hero.tsx
+@@ -59,8 +59,9 @@ export function Hero() {
+         <div className="absolute inset-0 z-10 bg-gradient-to-b from-transparent via-background/20 to-background" />
+         <Image
+           src={BANNER_IMAGE}
+-          alt="banner"
++          alt="Abstract banner artwork on Sandesh Dawkhars portfolio"
+           fill
++          sizes="(max-width: 768px) 100vw, 704px"
+           className="object-fit transition-transform duration-700 hover:scale-105 opacity-90 grayscale-[0.1]"
+           priority
+         />
+@@ -74,8 +75,9 @@ export function Hero() {
+           >
+             <Image
+               src="/avatar/avatar-full.png"
+-              alt="Sandesh Dawkhar"
++              alt="Portrait of Sandesh Dawkhar, software engineer"
+               fill
++              sizes="(max-width: 768px) 80px, 96px"
+               className="object-cover"
+               priority
+             />
+@@ -96,7 +98,7 @@ export function Hero() {
+         >
+           <div className="flex items-center gap-3 mb-3">
+             <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+-              Sandesh P. Dawkhar
++              Sandesh Dawkhar
+             </h1>
+             <Leaf className="w-5 h-5 text-success fill-success/10 -rotate-12" />
+           </div>
+@@ -114,7 +116,7 @@ export function Hero() {
+           </div>
+ 
+           <p className="text-sm text-muted-foreground mb-3">
+-            Mumbai, India • sandeshdawkhar13@gmail.com
++            Mumbai, India | sandeshdawkhar13@gmail.com
+           </p>
+ 
+           <div className="mb-6 mt-2">
+diff --git a/src/components/sections/ExperienceList.tsx b/src/components/sections/ExperienceList.tsx
+index 2815107..e598f81 100644
+--- a/src/components/sections/ExperienceList.tsx
++++ b/src/components/sections/ExperienceList.tsx
+@@ -2,13 +2,40 @@
+ 
+ import { EXPERIENCE } from "@/lib/config";
+ import Image from "next/image";
++import Link from "next/link";
+ 
+ export function ExperienceList() {
+   return (
+-    <section className="mb-16">
+-      <h2 className="text-sm font-mono text-muted-foreground mb-8 uppercase tracking-wider pl-1 md:pl-0">
+-        // experience
+-      </h2>
++    <section className="mb-16" aria-labelledby="experience-heading">
++      <div className="mb-8 flex items-center justify-between gap-3">
++        <h2
++          id="experience-heading"
++          className="text-sm font-mono text-muted-foreground uppercase tracking-wider pl-1 md:pl-0"
++        >
++          Experience
++        </h2>
++        <Link
++          href="/contact"
++          className="text-xs font-mono text-primary hover:underline underline-offset-4"
++        >
++          hire / collaborate -&gt; /contact
++        </Link>
++      </div>
++      <p className="text-xs text-muted-foreground mb-6 pl-1 md:pl-0">
++        Related builds:{" "}
++        <Link href="/projects/blockfiles" className="text-primary hover:underline">
++          BlockFiles
++        </Link>
++        ,{" "}
++        <Link href="/projects/offramp" className="text-primary hover:underline">
++          OffRamp
++        </Link>
++        ,{" "}
++        <Link href="/projects/findxvision" className="text-primary hover:underline">
++          FindXVision
++        </Link>
++        .
++      </p>
+ 
+       <div className="flex flex-col gap-6">
+         {EXPERIENCE.map((job, i) => (
+@@ -21,26 +48,37 @@ export function ExperienceList() {
+             </div>
+ 
+             <div className="flex flex-col gap-2">
+-              <h3 className="font-medium text-foreground text-sm md:text-base flex flex-wrap items-center gap-x-2">
++              <p className="font-medium text-foreground text-sm md:text-base flex flex-wrap items-center gap-x-2">
+                 <span>{job.role}</span>
+                 <span className="text-muted-foreground text-xs">at</span>
+ 
+                 <span className="inline-flex items-center gap-2 text-foreground font-semibold">
+-                  <div className="relative h-5 w-5 overflow-hidden rounded-sm">
++                  <span className="relative inline-block h-5 w-5 overflow-hidden rounded-sm">
+                     <Image
+                       src={job.logo}
+                       alt={job.company}
+                       fill
++                      sizes="20px"
+                       className="object-contain"
+                     />
+-                  </div>
++                  </span>
+                   {job.company}
+                 </span>
+-              </h3>
++              </p>
+ 
+               <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
+                 {job.description}
+               </p>
++              {job.caseStudyPath && (
++                <p className="text-xs">
++                  <Link
++                    href={job.caseStudyPath}
++                    className="text-primary hover:underline underline-offset-4"
++                  >
++                    {job.caseStudyLabel ?? "See case study"}
++                  </Link>
++                </p>
++              )}
+             </div>
+           </div>
+         ))}
+diff --git a/src/components/sections/ProjectList.tsx b/src/components/sections/ProjectList.tsx
+index 81a48dc..a1fe7c1 100644
+--- a/src/components/sections/ProjectList.tsx
++++ b/src/components/sections/ProjectList.tsx
+@@ -1,54 +1,102 @@
+-"use client"
++"use client";
+ 
+-import { PROJECTS } from "@/lib/config"
+-import { motion } from "framer-motion"
+-import { ArrowUpRight, Github } from "lucide-react"
+-import Image from "next/image"
+-import Link from "next/link"
++import { PROJECTS } from "@/lib/config";
++import { motion } from "framer-motion";
++import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
++import Image from "next/image";
++import Link from "next/link";
+ 
+ export function ProjectList() {
+   return (
+-    <section className="mb-16">
+-      <h2 className="text-sm font-mono text-muted-foreground mb-4 uppercase tracking-wider pl-1 md:pl-0">
+-        // projects
+-      </h2>
++    <section className="mb-16" aria-labelledby="projects-heading">
++      <div className="mb-4 flex items-center justify-between gap-3">
++        <h2
++          id="projects-heading"
++          className="text-sm font-mono text-muted-foreground uppercase tracking-wider pl-1 md:pl-0"
++        >
++          Projects
++        </h2>
++        <Link
++          href="/contact"
++          className="text-xs font-mono text-primary hover:underline underline-offset-4"
++        >
++          discuss a project -&gt; /contact
++        </Link>
++      </div>
+ 
+       <div className="flex flex-col gap-1">
+-        {PROJECTS.map((project, index) => (
+-          <motion.div
+-            key={project.name}
+-            initial={{ opacity: 0, y: 10 }}
+-            animate={{ opacity: 1, y: 0 }}
+-            transition={{ delay: index * 0.1 }}
+-            className="
+-              group relative flex items-start md:items-center gap-4 py-4 px-3 -mx-3
+-              rounded-lg
+-              transition-all duration-300 ease-out
+-              hover:bg-primary/5 border border-transparent hover:border-primary/10
+-            "
+-          >
+-            <Link
+-              href={project.url}
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              className="absolute inset-0 z-0 rounded-lg"
+-              aria-label={`View ${project.name}`}
+-            />
++        {PROJECTS.map((project, index) => {
++          const detailHref = project.detailPath ?? project.url;
+ 
+-            <div className="relative shrink-0 w-10 h-10 md:w-11 md:h-11 mt-1 md:mt-0 pointer-events-none">
+-              <Image
+-                src={project.image}
+-                alt={project.name}
+-                fill
+-                className="object-contain opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 ease-out drop-shadow-sm"
++          return (
++            <motion.div
++              key={project.name}
++              initial={{ opacity: 0, y: 10 }}
++              animate={{ opacity: 1, y: 0 }}
++              transition={{ delay: index * 0.1 }}
++              className="
++                group relative flex items-start md:items-center gap-4 py-4 px-3 -mx-3
++                rounded-lg
++                transition-all duration-300 ease-out
++                hover:bg-primary/5 border border-transparent hover:border-primary/10
++              "
++            >
++              <Link
++                href={detailHref}
++                className="absolute inset-0 z-0 rounded-lg"
++                aria-label={`View ${project.name}`}
+               />
+-            </div>
+ 
+-            <div className="flex flex-col grow min-w-0 pr-1">
+-              <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-1">
+-                <span className="font-medium text-[17px] text-foreground tracking-tight group-hover:text-primary transition-colors pointer-events-none">
+-                  {project.name}
+-                </span>
++              <div className="relative shrink-0 w-10 h-10 md:w-11 md:h-11 mt-1 md:mt-0 pointer-events-none">
++                <Image
++                  src={project.image}
++                  alt={project.imageAlt ?? `${project.name} project cover`}
++                  fill
++                  sizes="44px"
++                  className="object-contain opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 ease-out drop-shadow-sm"
++                />
++              </div>
++
++              <div className="flex flex-col grow min-w-0 pr-1">
++                <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-1">
++                  <Link
++                    href={detailHref}
++                    className="relative z-10 font-medium text-[17px] text-foreground tracking-tight hover:text-primary transition-colors"
++                  >
++                    <h3>{project.name}</h3>
++                  </Link>
++
++                  <Link
++                    href={detailHref}
++                    className="relative z-10 text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
++                  >
++                    details
++                  </Link>
++                </div>
++
++                <p className="text-sm text-muted-foreground leading-relaxed md:line-clamp-1 group-hover:text-foreground/80 transition-colors pointer-events-none">
++                  {project.tagline}
++                </p>
++              </div>
++
++              <div className="relative z-10 flex items-center gap-2">
++                <Link
++                  href={project.url}
++                  target="_blank"
++                  rel="noopener noreferrer"
++                  className="
++                    flex items-center justify-center 
++                    w-6 h-6 rounded-full 
++                    bg-background text-muted-foreground
++                    border border-border/60
++                    hover:bg-primary hover:text-primary-foreground hover:scale-110 hover:border-primary
++                    transition-all duration-300 ease-out
++                    shadow-sm
++                  "
++                  title="View live project"
++                >
++                  <ExternalLink className="w-3.5 h-3.5" />
++                </Link>
+ 
+                 {project.repo && (
+                   <Link
+@@ -56,7 +104,7 @@ export function ProjectList() {
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     className="
+-                      relative z-10 flex items-center justify-center 
++                      flex items-center justify-center 
+                       w-6 h-6 rounded-full 
+                       bg-background text-muted-foreground
+                       border border-border/60
+@@ -64,24 +112,20 @@ export function ProjectList() {
+                       transition-all duration-300 ease-out
+                       shadow-sm
+                     "
+-                    title="View Source Code"
++                    title="View source code"
+                   >
+                     <Github className="w-3.5 h-3.5 fill-current" />
+                   </Link>
+                 )}
+               </div>
+ 
+-              <p className="text-sm text-muted-foreground leading-relaxed md:line-clamp-1 group-hover:text-foreground/80 transition-colors pointer-events-none">
+-                {project.tagline}
+-              </p>
+-            </div>
+-
+-            <div className="shrink-0 mt-2 md:mt-0 text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out pointer-events-none">
+-              <ArrowUpRight className="w-5 h-5 md:w-6 md:h-6" />
+-            </div>
+-          </motion.div>
+-        ))}
++              <div className="shrink-0 mt-2 md:mt-0 text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 ease-out pointer-events-none">
++                <ArrowUpRight className="w-5 h-5 md:w-6 md:h-6" />
++              </div>
++            </motion.div>
++          );
++        })}
+       </div>
+     </section>
+-  )
+-}
+\ No newline at end of file
++  );
++}
+diff --git a/src/lib/config.ts b/src/lib/config.ts
+index 47fcf3f..fa77396 100644
+--- a/src/lib/config.ts
++++ b/src/lib/config.ts
+@@ -16,6 +16,7 @@ import {
+   SiRedis,
+   SiTailwindcss,
+ } from "react-icons/si";
++import { PROJECT_DETAILS } from "@/lib/projects";
+ 
+ export interface ExperienceItem {
+   company: string;
+@@ -23,6 +24,8 @@ export interface ExperienceItem {
+   date: string;
+   description: string;
+   logo: string;
++  caseStudyPath?: string;
++  caseStudyLabel?: string;
+ }
+ 
+ export interface EducationItem {
+@@ -38,12 +41,17 @@ export interface ProjectItem {
+   url: string;
+   repo?: string;
+   image: string;
++  imageAlt?: string;
++  detailPath?: string;
+ }
+ 
+ export const BANNER_IMAGE = "/images/GurrenLagaan.jpg";
+ 
+-export const RESUME_URL =
++export const RESUME_VIEW_URL =
+   "https://drive.google.com/file/d/1IrbkbVNFIAxupsn9RRMNR2bCzHRqlSUe/view";
++export const RESUME_PDF_URL =
++  "https://drive.google.com/uc?export=download&id=1IrbkbVNFIAxupsn9RRMNR2bCzHRqlSUe";
++export const RESUME_URL = RESUME_VIEW_URL;
+ export const DISCORD_LINK = "https://linkedin.com/in/Sandesh13fr";
+ export const CAL_URL = "https://cal.com/sandesh13fr";
+ 
+@@ -87,6 +95,8 @@ export const EXPERIENCE: ExperienceItem[] = [
+     description:
+       "Built AI and full-stack projects across healthcare, sustainability, and fintech with organizations including Microsoft, SAP, Shell, and EY GDS.",
+     logo: "/images/companies/EF.png",
++    caseStudyPath: "/projects/offramp",
++    caseStudyLabel: "See case study: OffRamp",
+   },
+   {
+     company: "Acclivity Automation",
+@@ -95,14 +105,18 @@ export const EXPERIENCE: ExperienceItem[] = [
+     description:
+       "Developed multi-channel lead-generation automations with n8n, HubSpot CRM, WhatsApp, and email workflows.",
+     logo: "/images/companies/AA.jpg",
++    caseStudyPath: "/projects/blockfiles",
++    caseStudyLabel: "See case study: BlockFiles",
+   },
+-    {
++  {
+     company: "Self Employed",
+     role: "Software Engineer",
+     date: "June 2024 - Present",
+     description:
+       "Designed and developed full-stack web applications for clients and personal ventures, managing projects end-to-end from requirement analysis to deployment. Built scalable solutions using modern technologies, optimized performance, and delivered user-focused digital products across diverse domains.",
+     logo: "/avatar/avatar.png",
++    caseStudyPath: "/projects/findxvision",
++    caseStudyLabel: "See case study: FindXVision",
+   },
+ ];
+ 
+@@ -116,44 +130,13 @@ export const EDUCATION: EducationItem[] = [
+ ];
+ 
+ export const PROJECTS: ProjectItem[] = [
+-  {
+-    name: "BlockFiles",
+-    tagline:
+-      "Decentralized IPFS + Ethereum file storage with tamper-evident ownership and AI-powered document search.",
+-    url: "https://blockfiles.vercel.app",
+-    repo: "https://github.com/Sandesh13fr",
+-    image: "/images/projects/BF.png",
+-  },
+-  {
+-    name: "MOODIFY",
+-    tagline:
+-      "AI-based emotion-aware music player using Spotify APIs, OAuth 2.0, and optimized backend performance.",
+-    url: "https://github.com/Sandesh13fr",
+-    repo: "https://github.com/Sandesh13fr",
+-    image: "/images/projects/mate.png",
+-  },
+-  {
+-    name: "OffRamp",
+-    tagline:
+-      "OffRamp is an AI-powered platform that helps people transition between diets by suggesting instant, personalized food swaps at the moment they’re deciding what to eat. Instead of rigid meal plans, it focuses on realistic, culturally relevant alternatives that reduce daily decision stress and improve long-term adherence.",
+-    url: "https://github.com/Sandesh13fr/C4C_OffRamp",
+-    repo: "https://github.com/Sandesh13fr/C4C_OffRamp",
+-    image: "/images/projects/OR.png",
+-  },
+-  {
+-    name: "FindXVision",
+-    tagline:
+-      "A comprehensive platform to help locate missing persons through community collaboration, advanced search tools, and real-time updates..",
+-    url: "https://findxvision.vercel.app",
+-    repo: "https://github.com/Sandesh13fr/FindXVision",
+-    image: "/images/projects/FXV.png",
+-  },
+-  {
+-    name: "Sandesh13fr Portfolio",
+-    tagline:
+-      "Personal portfolio focused on clean UI, performance, and end-to-end engineering showcases.",
+-    url: "https://sandesh13fr.me",
+-    repo: "https://github.com/Sandesh13fr/Sandesh13fr.github.io",
+-    image: "/avatar/avatar.png",
+-  },
++  ...PROJECT_DETAILS.map((project) => ({
++    name: project.name,
++    tagline: project.shortDescription,
++    url: project.liveUrl,
++    repo: project.codeRepository,
++    image: project.image,
++    imageAlt: project.imageAlt,
++    detailPath: `/projects/${project.slug}`,
++  })),
+ ];

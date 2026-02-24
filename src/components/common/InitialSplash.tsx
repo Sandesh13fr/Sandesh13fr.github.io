@@ -15,16 +15,8 @@ export function InitialSplash({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      {children}
       {showSplash && <HelloLoader />}
-      <div
-        className={
-          showSplash
-            ? "opacity-0"
-            : "opacity-100 transition-opacity duration-300"
-        }
-      >
-        {children}
-      </div>
     </>
   );
 }

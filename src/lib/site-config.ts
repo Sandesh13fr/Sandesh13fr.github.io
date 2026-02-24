@@ -1,14 +1,14 @@
 import { Metadata } from "next";
 
-const BASE_URL = process.env.NEXT_PUBLIC_URL || "https://sandesh13fr.me";
+const BASE_URL = process.env.NEXT_PUBLIC_URL || "https://www.sandesh13fr.me";
 
 export const siteConfig = {
-  name: "Sandesh P. Dawkhar",
+  name: "Sandesh Dawkhar",
   username: "Sandesh13fr",
   description:
-    "Full-stack engineer with experience building end-to-end products using MERN and FARM stacks.",
+    "Full-stack engineer building scalable web apps with MERN/FARM, FastAPI, PostgreSQL & Docker.",
   url: BASE_URL,
-  ogImage: "/og-image.png?v1",
+  ogImage: "/images/thumbnail2.png",
   links: {
     linkedin: "https://linkedin.com/in/Sandesh13fr",
     github: "https://github.com/Sandesh13fr",
@@ -19,36 +19,49 @@ interface MetadataProps {
   title?: string;
   description?: string;
   image?: string;
-  icons?: string | Array<any>;
+  pathname?: string;
+  icons?: Metadata["icons"];
   noIndex?: boolean;
+  type?: "website" | "article";
 }
 
 export function constructMetadata({
-  title = "Sandesh P. Dawkhar - Full-Stack Engineer",
+  title = "Sandesh Dawkhar \u2013 Software Engineer Portfolio (MERN/FARM)",
   description = siteConfig.description,
   image = siteConfig.ogImage,
-  icons = "/favicon.ico",
+  pathname = "/",
+  icons,
   noIndex = false,
+  type = "website",
 }: MetadataProps = {}): Metadata {
+  const metadataBase = new URL(siteConfig.url);
+  const imageUrl = image.startsWith("http") ? image : new URL(image, metadataBase).toString();
+  const metadataIcons = icons ?? {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
+  };
+
   return {
-    title: {
-      default: title,
-      template: "%s",
-    },
+    metadataBase,
+    title,
     description,
+    alternates: {
+      canonical: pathname,
+    },
     openGraph: {
       title,
       description,
-      url: siteConfig.url,
-      siteName: "Sandesh Portfolio",
+      url: pathname,
+      siteName: "Sandesh Dawkhar Portfolio",
       locale: "en_US",
-      type: "website",
+      type,
       images: [
         {
-          url: image,
+          url: imageUrl,
           width: 1200,
           height: 630,
-          alt: description,
+          alt: title,
         },
       ],
     },
@@ -56,15 +69,14 @@ export function constructMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: [imageUrl],
       creator: "@Sandesh13fr",
     },
-    icons: {
-      icon: icons,
-      shortcut: icons,
-      apple: icons,
+    icons: metadataIcons,
+    robots: {
+      index: !noIndex,
+      follow: !noIndex,
     },
-    metadataBase: new URL(siteConfig.url),
     ...(noIndex && {
       robots: {
         index: false,
@@ -73,3 +85,4 @@ export function constructMetadata({
     }),
   };
 }
+

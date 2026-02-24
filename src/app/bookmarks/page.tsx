@@ -4,8 +4,10 @@ import bookmarks from "@/lib/bookmarks.json";
 import Link from "next/link";
 
 export const metadata = constructMetadata({
-  title: "bookmarks",
-  description: "sorted bookmarks snapshot.",
+  title: "Bookmarks | Developer Resources Curated by Sandesh",
+  description:
+    "A curated library of developer tools and references\u2014organized bookmarks for engineering, design, and learning.",
+  pathname: "/bookmarks",
 });
 
 export default function BookmarksPage() {

@@ -16,6 +16,7 @@ import {
   SiRedis,
   SiTailwindcss,
 } from "react-icons/si";
+import { PROJECT_DETAILS } from "@/lib/projects";
 
 export interface ExperienceItem {
   company: string;
@@ -23,6 +24,8 @@ export interface ExperienceItem {
   date: string;
   description: string;
   logo: string;
+  caseStudyPath?: string;
+  caseStudyLabel?: string;
 }
 
 export interface EducationItem {
@@ -38,12 +41,17 @@ export interface ProjectItem {
   url: string;
   repo?: string;
   image: string;
+  imageAlt?: string;
+  detailPath?: string;
 }
 
 export const BANNER_IMAGE = "/images/GurrenLagaan.jpg";
 
-export const RESUME_URL =
+export const RESUME_VIEW_URL =
   "https://drive.google.com/file/d/1IrbkbVNFIAxupsn9RRMNR2bCzHRqlSUe/view";
+export const RESUME_PDF_URL =
+  "https://drive.google.com/uc?export=download&id=1IrbkbVNFIAxupsn9RRMNR2bCzHRqlSUe";
+export const RESUME_URL = RESUME_VIEW_URL;
 export const DISCORD_LINK = "https://linkedin.com/in/Sandesh13fr";
 export const CAL_URL = "https://cal.com/sandesh13fr";
 
@@ -87,6 +95,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     description:
       "Built AI and full-stack projects across healthcare, sustainability, and fintech with organizations including Microsoft, SAP, Shell, and EY GDS.",
     logo: "/images/companies/EF.png",
+    caseStudyPath: "/projects/offramp",
+    caseStudyLabel: "See case study: OffRamp",
   },
   {
     company: "Acclivity Automation",
@@ -95,14 +105,18 @@ export const EXPERIENCE: ExperienceItem[] = [
     description:
       "Developed multi-channel lead-generation automations with n8n, HubSpot CRM, WhatsApp, and email workflows.",
     logo: "/images/companies/AA.jpg",
+    caseStudyPath: "/projects/blockfiles",
+    caseStudyLabel: "See case study: BlockFiles",
   },
-    {
+  {
     company: "Self Employed",
     role: "Software Engineer",
     date: "June 2024 - Present",
     description:
       "Designed and developed full-stack web applications for clients and personal ventures, managing projects end-to-end from requirement analysis to deployment. Built scalable solutions using modern technologies, optimized performance, and delivered user-focused digital products across diverse domains.",
     logo: "/avatar/avatar.png",
+    caseStudyPath: "/projects/findxvision",
+    caseStudyLabel: "See case study: FindXVision",
   },
 ];
 
@@ -116,44 +130,13 @@ export const EDUCATION: EducationItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
-  {
-    name: "BlockFiles",
-    tagline:
-      "Decentralized IPFS + Ethereum file storage with tamper-evident ownership and AI-powered document search.",
-    url: "https://blockfiles.vercel.app",
-    repo: "https://github.com/Sandesh13fr",
-    image: "/images/projects/BF.png",
-  },
-  {
-    name: "MOODIFY",
-    tagline:
-      "AI-based emotion-aware music player using Spotify APIs, OAuth 2.0, and optimized backend performance.",
-    url: "https://github.com/Sandesh13fr",
-    repo: "https://github.com/Sandesh13fr",
-    image: "/images/projects/mate.png",
-  },
-  {
-    name: "OffRamp",
-    tagline:
-      "OffRamp is an AI-powered platform that helps people transition between diets by suggesting instant, personalized food swaps at the moment they’re deciding what to eat. Instead of rigid meal plans, it focuses on realistic, culturally relevant alternatives that reduce daily decision stress and improve long-term adherence.",
-    url: "https://github.com/Sandesh13fr/C4C_OffRamp",
-    repo: "https://github.com/Sandesh13fr/C4C_OffRamp",
-    image: "/images/projects/OR.png",
-  },
-  {
-    name: "FindXVision",
-    tagline:
-      "A comprehensive platform to help locate missing persons through community collaboration, advanced search tools, and real-time updates..",
-    url: "https://findxvision.vercel.app",
-    repo: "https://github.com/Sandesh13fr/FindXVision",
-    image: "/images/projects/FXV.png",
-  },
-  {
-    name: "Sandesh13fr Portfolio",
-    tagline:
-      "Personal portfolio focused on clean UI, performance, and end-to-end engineering showcases.",
-    url: "https://sandesh13fr.me",
-    repo: "https://github.com/Sandesh13fr/Sandesh13fr.github.io",
-    image: "/avatar/avatar.png",
-  },
+  ...PROJECT_DETAILS.map((project) => ({
+    name: project.name,
+    tagline: project.shortDescription,
+    url: project.liveUrl,
+    repo: project.codeRepository,
+    image: project.image,
+    imageAlt: project.imageAlt,
+    detailPath: `/projects/${project.slug}`,
+  })),
 ];

@@ -3,8 +3,10 @@ import { StuffsGrid } from "@/components/integrations/Stuffs";
 import { constructMetadata } from "@/lib/site-config";
 
 export const metadata = constructMetadata({
-  title: "stuffs",
-  description: "stats on what i watch, listen to, and consume.",
+  title: "Stuffs Im Into | Sandesh Dawkhar",
+  description:
+    "Books, playlists, and links that influence how I build products\u2014curated notes, recommendations, and learning resources.",
+  pathname: "/stuffs",
 });
 
 export default async function StuffsPage() {
