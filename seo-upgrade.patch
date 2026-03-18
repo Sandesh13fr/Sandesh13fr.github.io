@@ -19,7 +19,7 @@ index 06ea975..68f5386 100644
 -export const metadata: Metadata = constructMetadata({
 -  title: "Sandesh13fr Portfolio",
 +const rootMetadata = constructMetadata({
-+  title: "Sandesh Dawkhar - Software Engineer Portfolio",
++  title: "Sandesh Dawkhar - Software Engineer",
    description:
 -    "Full-stack engineer focused on scalable backend systems, modern frontend interfaces, and automation workflows.",
 +    "Portfolio of Sandesh Dawkhar, software engineer focused on full-stack product development and technical SEO.",
@@ -78,7 +78,7 @@ index f27262c..c8d8823 100644
  
  export const metadata = constructMetadata({
 -  title: "Sandesh13fr Portfolio",
-+  title: "Sandesh Dawkhar \u2013 Software Engineer Portfolio (MERN/FARM)",
++  title: "Sandesh Dawkhar \u2013 Software Engineer",
    description:
 -    "Full-stack engineer building end-to-end products with MERN and FARM stacks.",
 +    "Full-stack engineer building scalable web apps with MERN/FARM, FastAPI, PostgreSQL & Docker. View projects, experience, and contact.",
