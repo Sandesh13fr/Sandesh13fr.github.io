@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 
 const SITE_URL = process.env.NEXT_PUBLIC_URL || "https://sandesh13fr.me";
+const CONTACT_EMAIL = "sandeshdawkhar13@gmail.com";
+const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 export async function GET() {
   const html = `<!doctype html>
@@ -65,7 +67,7 @@ export async function GET() {
 <body>
   <div class="wrap">
     <h1>contact api</h1>
-    <p>this endpoint accepts <code>POST</code> requests from <a href="${SITE_URL}">${SITE_URL}</a> and forwards messages to discord.</p>
+    <p>this endpoint accepts <code>POST</code> requests from <a href="${SITE_URL}">${SITE_URL}</a> and sends them to Sandesh through FormSubmit.</p>
     <p>no data is sent on <code>GET</code>, so there&apos;s nothing interesting here for browsers. you can close this tab now 👋</p>
   </div>
 </body>
@@ -88,40 +90,44 @@ export async function POST(req: Request) {
       email?: string;
       message?: string;
     };
+    const cleanName = name?.trim();
+    const cleanEmail = email?.trim();
+    const cleanMessage = message?.trim();
 
-    if (!message || !name) {
+    if (!cleanMessage || !cleanName) {
       return NextResponse.json(
         { error: "name and message are required" },
         { status: 400 }
       );
     }
 
-    const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
-    if (!webhookUrl) {
-      console.error("DISCORD_WEBHOOK_URL is not set");
+    if (
+      cleanName.length > 120 ||
+      cleanMessage.length > 5000 ||
+      (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail))
+    ) {
       return NextResponse.json(
-        { error: "server misconfigured" },
-        { status: 500 }
+        { error: "invalid contact form data" },
+        { status: 400 }
       );
     }
 
-    const content = [
-      `**new message!**`,
-      `**name:** ${name}`,
-      email ? `**email:** ${email}` : `**email:** (not provided)`,
-      "",
-      `**message:**`,
-      message,
-    ].join("\n");
+    const formData = new FormData();
+    formData.set("name", cleanName);
+    if (cleanEmail) formData.set("email", cleanEmail);
+    formData.set("message", cleanMessage);
+    formData.set("_subject", `New portfolio message from ${cleanName}`);
+    formData.set("_template", "table");
+    formData.set("_captcha", "false");
 
-    const res = await fetch(webhookUrl, {
+    const res = await fetch(FORMSUBMIT_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content }),
+      headers: { Accept: "application/json" },
+      body: formData,
     });
 
     if (!res.ok) {
-      console.error("discord webhook error", await res.text());
+      console.error("FormSubmit error", await res.text());
       return NextResponse.json(
         { error: "failed to send message" },
         { status: 500 }

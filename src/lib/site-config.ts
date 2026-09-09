@@ -6,7 +6,7 @@ export const siteConfig = {
   name: "Sandesh Dawkhar",
   username: "Sandesh13fr",
   description:
-    "Full-stack engineer building scalable web apps with MERN/FARM, FastAPI, PostgreSQL & Docker.",
+    "Full-stack and AI engineer building production-ready web platforms, developer tools, document-intelligence systems, and automation workflows.",
   url: BASE_URL,
   ogImage: "/images/thumbnail2.png",
   links: {
@@ -26,7 +26,7 @@ interface MetadataProps {
 }
 
 export function constructMetadata({
-  title = "Sandesh Dawkhar \u2013 Software Engineer Portfolio (MERN/FARM)",
+  title = "Sandesh Dawkhar - Full-Stack & AI Engineer",
   description = siteConfig.description,
   image = siteConfig.ogImage,
   pathname = "/",

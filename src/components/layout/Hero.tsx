@@ -124,13 +124,13 @@ export function Hero() {
           </div>
 
           <p className="text-sm md:text-base text-muted-foreground max-w-2xl leading-relaxed mb-8">
-            Full-stack engineer with experience building end-to-end web
-            applications using <span className="highlight-text">MERN</span> and{" "}
-            <span className="highlight-text">FARM</span> stacks. I focus on{" "}
-            <span className="highlight-text">scalable backend services</span>,{" "}
-            <span className="highlight-text">modern frontend interfaces</span>,{" "}
-            <span className="highlight-text">automation workflows</span>, and{" "}
-            <span className="highlight-text">practical ML-enabled features</span>.
+            Full-stack and AI engineer shipping{" "}
+            <span className="highlight-text">production-ready web platforms</span>,{" "}
+            <span className="highlight-text">developer tools</span>, and{" "}
+            <span className="highlight-text">document-intelligence pipelines</span>.
+            I work across TypeScript and Next.js, Python and FastAPI,
+            PostgreSQL, asynchronous processing, LLM integrations, and cloud
+            deployment.
           </p>
 
           <div className="flex flex-wrap items-center gap-5">

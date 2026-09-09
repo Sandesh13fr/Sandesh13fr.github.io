@@ -14,9 +14,9 @@ export const viewport: Viewport = {
 };
 
 const rootMetadata = constructMetadata({
-  title: "Sandesh Dawkhar - Software Engineer Portfolio",
+  title: "Sandesh Dawkhar - Full-Stack & AI Engineer",
   description:
-    "Portfolio of Sandesh Dawkhar, software engineer focused on full-stack product development and technical SEO.",
+    "Portfolio of Sandesh Dawkhar, a full-stack and AI engineer building developer tools, web platforms, and document-intelligence systems.",
   pathname: "/",
   icons: "/favicon.ico",
 });

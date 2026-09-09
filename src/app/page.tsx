@@ -9,12 +9,11 @@ import { GithubActivityCard } from "@/components/integrations/GithubActivityCard
 import { Footer } from "@/components/layout/Footer";
 
 import { constructMetadata } from "@/lib/site-config";
-import Link from "next/link";
 
 export const metadata = constructMetadata({
-  title: "Sandesh Dawkhar \u2013 Software Engineer Portfolio (MERN/FARM)",
+  title: "Sandesh Dawkhar - Full-Stack & AI Engineer",
   description:
-    "Full-stack engineer building scalable web apps with MERN/FARM, FastAPI, PostgreSQL & Docker. View projects, experience, and contact.",
+    "Full-stack and AI engineer building production-ready web platforms, developer tools, document-intelligence systems, and automation workflows.",
   pathname: "/",
 });
 
@@ -57,17 +56,6 @@ export default function Home() {
         <ActivitySection />
         <ExperienceList />
         <ProjectList />
-        <section className="mb-16" aria-label="Writing">
-          <p className="text-sm text-muted-foreground">
-            Writing:{" "}
-            <Link
-              href="/blog/software-engineer-portfolio-checklist"
-              className="text-primary hover:underline underline-offset-4"
-            >
-              Software Engineer Portfolio Checklist
-            </Link>
-          </p>
-        </section>
         <StackList />
         <EducationList />
         <GithubActivityCard />

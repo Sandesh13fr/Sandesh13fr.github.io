@@ -1,5 +1,11 @@
 ﻿export interface LongTailProjectContent {
-  slug: "blockfiles" | "moodify" | "offramp" | "findxvision";
+  slug:
+    | "blockfiles"
+    | "tcalc"
+    | "pashusaarthi"
+    | "moodify"
+    | "offramp"
+    | "findxvision";
   name: string;
   metadataTitle: string;
   metadataDescription: string;
@@ -343,6 +349,167 @@ export const LONG_TAIL_PROJECTS: Record<LongTailProjectContent["slug"], LongTail
       "Use the live demo and repository links for implementation details. This case study focuses on architecture and operational design decisions that are applicable to other community coordination platforms.",
       "If you are working on civic tech, public-interest products, or safety-critical information systems, contact me to discuss collaboration."
     ]
+  },
+  tcalc: {
+    slug: "tcalc",
+    name: "TCalc",
+    metadataTitle: "TCalc Case Study | Local Workspace Token Calculator",
+    metadataDescription:
+      "How I built TCalc, a local-first VS Code extension and CLI for workspace token analysis, model comparison, repo maps, and agent rules.",
+    canonicalPath: "/projects/tcalc",
+    h1: "TCalc: know what your coding agent can fit before the session starts",
+    intro:
+      "I built TCalc because I kept hitting the same problem: I could see how many files were in a repository, but I could not tell what that meant for an AI coding session. TCalc scans the workspace locally, shows where the token budget goes, compares models against the task, and prepares a smaller map of what the agent should read first.",
+    image: "/images/projects/tcalc.png",
+    imageAlt: "TCalc logo on a dark background",
+    targetKeyword: "local workspace token calculator",
+    keywords: [
+      "local workspace token calculator",
+      "VS Code token calculator",
+      "coding agent context tool",
+      "repository token analysis",
+      "AI model comparison CLI",
+    ],
+    programmingLanguage: ["TypeScript"],
+    codeRepository: "https://github.com/Sandesh13fr/TCalc",
+    liveUrl: "https://tcalc-one.vercel.app/",
+    techTags: [
+      "TypeScript",
+      "Node.js",
+      "pnpm",
+      "Vitest",
+      "VS Code API",
+      "Commander.js",
+      "MCP",
+    ],
+    overview: [
+      "TCalc is a local-first tool for developers who use coding agents on real repositories. It measures estimated tokens by file, folder, and language, then connects those numbers to context fit and estimated session cost. The scan can also produce a budgeted repo map, an agent rules file, or a Markdown and JSON report.",
+      "The project is available as a VS Code extension and CLI. An experimental stdio MCP server exposes the same scan, recommendation, repo-map, rules, and report capabilities to compatible clients. Source stays on the user's machine, and the repository includes a check that guards the no-telemetry requirement.",
+    ],
+    problem: [
+      "A file count is a poor proxy for context size. A repository may contain generated output, vendored code, fixtures, or a few large files that consume most of a model's window. Developers often discover that only after a session has started and the agent has already read the wrong material.",
+      "Model choice creates a second guess. The largest model is not always needed, but choosing a smaller one without measuring the workspace can lead to truncation or repeated context loading. TCalc makes both decisions visible before the coding session begins.",
+    ],
+    approach: [
+      "The scanner follows workspace ignore rules and classifies files before estimating tokens. The recommendation layer keeps model metadata separate from scanning logic, so catalogs can change without rewriting the core. It scores options against the scan and the user's goal instead of naming one model as universally best.",
+      "The output is meant to be used, not merely observed. A developer can set a token budget for a repo map, generate rules for Codex, Claude Code, Cursor, and other agents, or create an MCP configuration from the command line.",
+    ],
+    architectureIntro: [
+      "TCalc uses a pnpm workspace so each concern can evolve without tying the scanner to one editor or interface. Shared packages power the CLI, VS Code extension, dashboard, and experimental MCP server.",
+    ],
+    architectureBullets: [
+      "Core package for shared types, configuration, and constants.",
+      "Scanner and tokenizer packages for discovery, ignore handling, classification, and estimates.",
+      "Model catalog and recommender packages for context fit, goal scoring, and cost estimates.",
+      "Repo-map, agent-rules, and report packages for reusable output formats.",
+      "Commander-based CLI and VS Code extension built on the same local core.",
+      "Experimental stdio MCP server with no hosted transport.",
+    ],
+    whatIBuiltIntro: [
+      "The first usable path was the command line: scan a folder, inspect the largest paths, and compare models. I then built the VS Code quick start so the same flow could run against the open workspace without asking developers to memorize commands.",
+    ],
+    whatIBuiltBullets: [
+      "Workspace scans with included and excluded files, warnings, and token-heavy paths.",
+      "Goal-aware model recommendations with context fit and estimated cost.",
+      "Budgeted repo maps and generated agent rule files.",
+      "Markdown and JSON reports for review or automation.",
+      "VSIX packaging and controlled publishing workflows for VS Code and Open VSX.",
+      "CI, Vitest coverage, smoke checks, and a no-telemetry check.",
+    ],
+    challengesTradeoffs: [
+      "Token counts are estimates because tokenizers and model behavior vary. TCalc reports that uncertainty and keeps provider data in catalogs rather than hiding the numbers behind a single score. Model prices and context limits also change, so catalog validation is part of the maintenance work.",
+      "Local processing protects source code, but it rules out a hosted analysis shortcut. The scanner, report generation, and recommendations all have to run well on the developer's machine. The MCP server remains an experimental stdio-only feature for the same reason.",
+    ],
+    results: [
+      "TCalc shipped as an open-source VS Code extension and CLI with installable packages, documentation, automated tests, and repeatable publishing checks. A developer can now measure context pressure and prepare a focused starting map before asking an agent to work on the repository.",
+    ],
+    techStackDetails: [
+      "The codebase is written in TypeScript and runs on Node.js. pnpm manages the monorepo, Vitest covers package behavior, Commander powers the CLI, and the VS Code API provides editor commands and the dashboard. A Next.js application hosts the product site and documentation.",
+    ],
+    linksDetails: [
+      "The product site explains the workflow and installation choices. The repository contains the packages, CLI commands, extension source, MCP documentation, tests, and release instructions.",
+    ],
+  },
+  pashusaarthi: {
+    slug: "pashusaarthi",
+    name: "PashuSaarthi",
+    metadataTitle: "PashuSaarthi Case Study | Animal Welfare Video Evidence",
+    metadataDescription:
+      "How PashuSaarthi turns authorized farm footage into timestamped observation packets for human and veterinary review with VideoDB.",
+    canonicalPath: "/projects/pashusaarthi",
+    h1: "PashuSaarthi: turning farm footage into reviewable welfare evidence",
+    intro:
+      "PashuSaarthi helps a person find useful moments inside authorized farm footage and prepare them for review. It uses VideoDB to upload and index video, search scenes in plain language, preserve timestamps and provenance, and assemble an editable observation packet. The product does not diagnose or give medical advice.",
+    image: "/images/projects/pashusaarthi.png",
+    imageAlt: "PashuSaarthi hexagon and orbit logo",
+    targetKeyword: "animal welfare video evidence platform",
+    keywords: [
+      "animal welfare video evidence platform",
+      "farm CCTV semantic search",
+      "VideoDB animal welfare project",
+      "veterinary evidence handoff",
+      "timestamped observation packet",
+    ],
+    programmingLanguage: ["TypeScript"],
+    codeRepository: "https://github.com/Sandesh13fr/PashuSaarthi",
+    liveUrl: "https://pashusaarthi.vercel.app/",
+    techTags: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "VideoDB SDK",
+      "jsPDF",
+      "Vercel",
+    ],
+    overview: [
+      "Farm and facility operators can spend hours scanning CCTV for a small number of welfare-relevant moments. PashuSaarthi narrows that footage into timestamped search results, evidence clips, and an observation packet that a human can check and pass to a veterinarian.",
+      "The workflow has three main screens: a workspace for upload and indexing, search and evidence review, and the packet page. Each packet keeps the source clip, observed behavior, context, uncertainty notes, and review status together.",
+    ],
+    problem: [
+      "Manual review is slow, and notes can become separated from the footage that supports them. A search result without a timestamp or source trail is also hard to trust. Operators need a quick route back to the actual video before they decide whether to escalate an observation.",
+      "Safety language matters here. A model can help locate a scene, but visual footage alone cannot establish a cause or diagnosis. The interface has to keep that boundary visible throughout search, chat, packet review, and export.",
+    ],
+    approach: [
+      "VideoDB handles upload, scene indexing, semantic search, evidence streams, transcripts, and grounded text generation. The application wraps those capabilities in a short review flow. Users search in plain language, inspect the returned clip, select relevant evidence, add context, and create a packet.",
+      "Human review is part of the data model rather than a disclaimer added at the end. Observation language stays descriptive, uncertainty is editable, provenance remains attached, and packet status shows whether someone has reviewed the evidence.",
+    ],
+    architectureIntro: [
+      "The prototype is a Next.js App Router application with server routes around the VideoDB Node.js SDK. A local JSON store keeps video and packet records, which kept the hackathon build small and easy to inspect.",
+    ],
+    architectureBullets: [
+      "Workspace page for file and URL ingestion with indexing status.",
+      "Search page for semantic queries, timestamped results, and evidence playback.",
+      "Assistant route for multi-turn chat grounded in indexed footage.",
+      "Packet routes and pages for provenance, notes, review status, and handoff.",
+      "jsPDF export for a portable observation document.",
+      "Vercel deployment with a seeded demo mode when API access is unavailable.",
+    ],
+    whatIBuiltIntro: [
+      "I built the complete path from ingest to handoff. The demo can upload footage or accept a URL, trigger scene indexing, search the indexed video, play an evidence segment, and turn selected results into a packet.",
+    ],
+    whatIBuiltBullets: [
+      "Upload and URL ingestion with stored VideoDB identifiers.",
+      "Scene indexing controls and asynchronous status feedback.",
+      "Natural-language search with timestamps, scores, and playable evidence.",
+      "Grounded chat that includes earlier turns as conversation context.",
+      "Editable observation packets with provenance and uncertainty notes.",
+      "PDF export for human and veterinary review.",
+    ],
+    challengesTradeoffs: [
+      "Semantic search helps a reviewer find a likely scene, but a low or high score is not a clinical result. The interface always brings the reviewer back to the footage and uses descriptive language such as observed behavior and review recommended.",
+      "The prototype uses a JSON store instead of authentication and a production database. That kept the hackathon scope focused on the VideoDB workflow. A real deployment would need access controls, retention rules, audit logs, and explicit footage permissions before handling facility data.",
+    ],
+    results: [
+      "PashuSaarthi completed the upload, search, evidence, packet, and export flow. It was selected as one of ten finalists in VideoDB's Unlock the Footage hackathon and was featured by VideoDB Labs.",
+      "The useful outcome is deliberately modest: a reviewer gets a shorter, traceable evidence trail and can decide what needs human or veterinary attention. PashuSaarthi does not make that decision for them.",
+    ],
+    techStackDetails: [
+      "The application uses Next.js 16, React 19, TypeScript, and Tailwind CSS 4. VideoDB provides video ingestion, indexing, search, streams, transcripts, and grounded text generation. jsPDF creates packet exports, a JSON file stores prototype records, and Vercel hosts the app.",
+    ],
+    linksDetails: [
+      "The live demo shows the review workflow. The public repository includes the architecture, demo data attribution, VideoDB adapter, evaluation script, packet code, and safety constraints.",
+    ],
   }
 };
 

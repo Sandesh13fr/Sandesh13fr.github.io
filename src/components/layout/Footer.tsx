@@ -1,72 +1,27 @@
 "use client";
 
-import { CAL_URL } from "@/lib/config";
+import { CAL_LINK } from "@/lib/config";
 import { getCalApi } from "@calcom/embed-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Mail, Paperclip, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { SiGithub } from "react-icons/si";
 
 export function Footer() {
-  const [isCalLoading, setIsCalLoading] = useState(false);
-
   useEffect(() => {
     (async function () {
-      const cal = await getCalApi();
+      const cal = await getCalApi({ namespace: "30min" });
       cal("ui", {
-        theme: "dark",
-        styles: { branding: { brandColor: "#000000" } },
-        hideEventTypeDetails: true,
+        hideEventTypeDetails: false,
         layout: "month_view",
-      });
-
-      cal("on", {
-        action: "linkReady",
-        callback: () => {
-          setTimeout(() => setIsCalLoading(false), 800);
-        },
       });
     })();
   }, []);
 
-  const calLink = CAL_URL.replace(/^https?:\/\/(www\.)?cal\.com\//, "");
-
-  useEffect(() => {
-    if (isCalLoading) {
-      const timer = setTimeout(() => setIsCalLoading(false), 6000);
-      return () => clearTimeout(timer);
-    }
-  }, [isCalLoading]);
-
   return (
     <>
-      <AnimatePresence>
-        {isCalLoading && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-background/80 backdrop-blur-sm"
-          >
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-              className="relative w-16 h-16"
-            >
-              <Image
-                src="/avatar/avatar.png"
-                alt="Loading scheduler"
-                fill
-                className="object-contain"
-                priority
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <footer className="mt-12 pb-8 pt-8 border-t border-border/40 text-sm text-muted-foreground font-mono">
         <div className="flex flex-col gap-6">
           <div className="space-y-2">
@@ -89,12 +44,11 @@ export function Footer() {
               </Link>
 
               <motion.button
-                onClick={() => setIsCalLoading(true)}
-                data-cal-link={calLink}
-                data-cal-config='{"layout":"month_view","hideEventTypeDetails":true}'
-                initial="initial"
-                whileHover="hover"
-                whileTap="tap"
+                type="button"
+                data-cal-namespace="30min"
+                data-cal-link={CAL_LINK}
+                data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
+                whileTap={{ scale: 0.98 }}
                 className="
                   group relative flex items-center overflow-hidden
                   h-12 pl-2 pr-5 w-fit
@@ -124,21 +78,14 @@ export function Footer() {
                 </div>
 
                 <div className="flex items-center">
-                  <motion.div
-                    variants={{
-                      initial: { width: 0, opacity: 0, marginRight: 0 },
-                      hover: { width: "auto", opacity: 1, marginRight: 8 },
-                    }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap"
-                  >
+                  <div className="mr-2 flex items-center gap-1.5 whitespace-nowrap">
                     <Plus className="w-3.5 h-3.5 text-primary" />
                     <div className="h-5 px-1.5 rounded-sm bg-background border border-border flex items-center justify-center">
                       <span className="text-[10px] font-medium text-foreground">
                         You
                       </span>
                     </div>
-                  </motion.div>
+                  </div>
                   <span className="text-[15px] font-medium text-foreground group-hover:text-primary transition-colors">
                     Schedule a chat
                   </span>

@@ -2,9 +2,9 @@ import { constructMetadata } from "@/lib/site-config";
 import ContactForm from "../../components/contact/ContactForm";
 
 export const metadata = constructMetadata({
-  title: "Contact Sandesh Dawkhar | Software Engineer & Full-Stack Developer",
+  title: "Contact Sandesh Dawkhar | Full-Stack & AI Engineer",
   description:
-    "Want to collaborate or hire a full-stack engineer? Email Sandesh or schedule a chat. Fast response for freelance and full-time roles.",
+    "Contact Sandesh Dawkhar about full-stack engineering, AI systems, developer tools, or automation work.",
   pathname: "/contact",
 });
 

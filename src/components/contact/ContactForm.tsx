@@ -17,6 +17,7 @@ export default function ContactForm() {
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [submitError, setSubmitError] = useState("")
   const [errors, setErrors] = useState<{
     name?: string
     email?: string
@@ -45,6 +46,7 @@ export default function ContactForm() {
     if (!validate()) return
 
     setIsSubmitting(true)
+    setSubmitError("")
 
     try {
       const res = await fetch("/api/contact", {
@@ -58,8 +60,8 @@ export default function ContactForm() {
       setIsSuccess(true)
       setFormData({ name: "", email: "", message: "" })
       setErrors({})
-    } catch (error) {
-      console.error(error)
+    } catch {
+      setSubmitError("message could not be sent. please try again or email me directly.")
     } finally {
       setIsSubmitting(false)
     }
@@ -198,6 +200,26 @@ export default function ContactForm() {
                 )}
               </Button>
             </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {submitError && (
+            <motion.p
+              role="alert"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              className="text-right text-xs font-mono text-red-400"
+            >
+              {submitError}{" "}
+              <a
+                href="mailto:sandeshdawkhar13@gmail.com"
+                className="underline underline-offset-4 hover:text-red-300"
+              >
+                send an email
+              </a>
+            </motion.p>
           )}
         </AnimatePresence>
       </form>

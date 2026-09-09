@@ -12,9 +12,9 @@ import { constructMetadata } from "@/lib/site-config";
 import Link from "next/link";
 
 export const metadata = constructMetadata({
-  title: "Sandesh Dawkhar Resume | Software Engineer (Full-Stack)",
+  title: "Sandesh Dawkhar Resume | Full-Stack & AI Engineer",
   description:
-    "View and download Sandesh Dawkhars software engineer resume. Full-stack (MERN/FARM), FastAPI, PostgreSQL, Docker, and automation.",
+    "View and download Sandesh Dawkhars resume covering full-stack engineering, AI systems, developer tools, and automation.",
   pathname: "/resume",
 });
 
@@ -28,8 +28,9 @@ export default function ResumePage() {
           Sandesh Dawkhar Resume
         </h1>
         <p className="text-sm text-muted-foreground max-w-2xl">
-          Full-stack software engineer focused on scalable backend services,
-          practical frontend systems, and production-ready web applications.
+          Full-stack and AI engineer working across TypeScript and Next.js,
+          Python and FastAPI, PostgreSQL, asynchronous processing, LLM
+          integrations, and cloud deployment.
         </p>
         <div className="flex flex-wrap gap-3">
           <a
@@ -101,24 +102,10 @@ export default function ResumePage() {
           Selected Projects
         </h2>
         <ul className="space-y-3 text-sm text-muted-foreground">
-          {PROJECTS.slice(0, 4).map((project) => (
+          {PROJECTS.map((project) => (
             <li key={project.name}>
               <span className="font-medium text-foreground">{project.name}</span>
-              <span>: {project.tagline} </span>
-              {project.detailPath ? (
-                <Link href={project.detailPath} className="text-primary hover:underline">
-                  View details
-                </Link>
-              ) : (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  View project
-                </a>
-              )}
+              <span>: {project.tagline}</span>
             </li>
           ))}
         </ul>

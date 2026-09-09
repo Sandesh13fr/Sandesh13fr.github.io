@@ -21,22 +21,6 @@ export function ExperienceList() {
           hire / collaborate -&gt; /contact
         </Link>
       </div>
-      <p className="text-xs text-muted-foreground mb-6 pl-1 md:pl-0">
-        Related builds:{" "}
-        <Link href="/projects/blockfiles" className="text-primary hover:underline">
-          BlockFiles
-        </Link>
-        ,{" "}
-        <Link href="/projects/offramp" className="text-primary hover:underline">
-          OffRamp
-        </Link>
-        ,{" "}
-        <Link href="/projects/findxvision" className="text-primary hover:underline">
-          FindXVision
-        </Link>
-        .
-      </p>
-
       <div className="flex flex-col gap-6">
         {EXPERIENCE.map((job, i) => (
           <div
@@ -53,15 +37,28 @@ export function ExperienceList() {
                 <span className="text-muted-foreground text-xs">at</span>
 
                 <span className="inline-flex items-center gap-2 text-foreground font-semibold">
-                  <span className="relative inline-block h-5 w-5 overflow-hidden rounded-sm">
-                    <Image
-                      src={job.logo}
-                      alt={job.company}
-                      fill
-                      sizes="20px"
-                      className="object-contain"
-                    />
-                  </span>
+                  {job.logo ? (
+                    <span className="relative inline-block h-5 w-5 overflow-hidden rounded-sm">
+                      <Image
+                        src={job.logo}
+                        alt=""
+                        fill
+                        sizes="20px"
+                        className="object-contain"
+                      />
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-5 w-5 items-center justify-center rounded-sm border border-border/60 bg-card text-[9px] font-medium text-primary"
+                    >
+                      {job.company
+                        .split(" ")
+                        .map((word) => word[0])
+                        .join("")
+                        .slice(0, 2)}
+                    </span>
+                  )}
                   {job.company}
                 </span>
               </p>
@@ -69,16 +66,6 @@ export function ExperienceList() {
               <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
                 {job.description}
               </p>
-              {job.caseStudyPath && (
-                <p className="text-xs">
-                  <Link
-                    href={job.caseStudyPath}
-                    className="text-primary hover:underline underline-offset-4"
-                  >
-                    {job.caseStudyLabel ?? "See case study"}
-                  </Link>
-                </p>
-              )}
             </div>
           </div>
         ))}
