@@ -5,6 +5,7 @@ import { ExperienceList } from "@/components/sections/ExperienceList";
 import { EducationList } from "@/components/sections/EducationList";
 import { StackList } from "@/components/sections/StackList";
 import { ProjectList } from "@/components/sections/ProjectList";
+import { VolunteerList } from "@/components/sections/VolunteerList";
 import { GithubActivityCard } from "@/components/integrations/GithubActivityCard";
 import { Footer } from "@/components/layout/Footer";
 
@@ -26,7 +27,10 @@ export default function Home() {
     name: "Sandesh Dawkhar",
     jobTitle: "Software Engineer",
     url: "https://www.sandesh13fr.me/",
-    sameAs: ["https://github.com/Sandesh13fr/", "https://www.linkedin.com/"],
+    sameAs: [
+      "https://github.com/Sandesh13fr/",
+      "https://linkedin.com/in/Sandesh13fr",
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Mumbai",
@@ -57,6 +61,7 @@ export default function Home() {
         <ExperienceList />
         <ProjectList />
         <StackList />
+        <VolunteerList />
         <EducationList />
         <GithubActivityCard />
         <Footer />

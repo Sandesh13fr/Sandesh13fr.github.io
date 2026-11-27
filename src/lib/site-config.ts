@@ -6,7 +6,7 @@ export const siteConfig = {
   name: "Sandesh Dawkhar",
   username: "Sandesh13fr",
   description:
-    "Full-stack and AI engineer building production-ready web platforms, developer tools, document-intelligence systems, and automation workflows.",
+    "Full-stack and AI engineer working across animal welfare, safety, responsible AI, Web3, and research with TypeScript, Next.js, Python, FastAPI, PostgreSQL, and LLM integrations.",
   url: BASE_URL,
   ogImage: "/images/thumbnail2.png",
   links: {

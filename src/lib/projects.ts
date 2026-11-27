@@ -21,7 +21,7 @@ export interface ProjectDetail {
   results: string;
   image: string;
   imageAlt: string;
-  liveUrl: string;
+  liveUrl?: string;
   codeRepository?: string;
   programmingLanguage: string[];
   techStack: string[];
@@ -31,46 +31,46 @@ export interface ProjectDetail {
 export const PROJECT_DETAILS: ProjectDetail[] = [
   {
     slug: "blockfiles",
-    name: "BlockFiles",
-    title: "IPFS Ethereum File Storage Project | BlockFiles",
+    name: "blockFiles",
+    title: "blockFiles Case Study | IPFS and Ethereum File Sharing",
     shortDescription:
-      "Decentralized IPFS + Ethereum file storage with tamper-evident ownership and AI-powered document search.",
+      "A file-sharing prototype built around React, IPFS, and Ethereum with content-addressed storage and on-chain ownership references.",
     description:
-      "BlockFiles is a decentralized file and document workflow that combines IPFS and Ethereum to preserve ownership history, strengthen tamper resistance, and improve discovery with AI-assisted search.",
+      "blockFiles is a prototype file-sharing application that combines IPFS for content-addressed file storage with Ethereum smart contracts for ownership references.",
     targetKeyword: "IPFS Ethereum file storage project",
-    h1: "BlockFiles: an IPFS Ethereum file storage project for trusted records",
+    h1: "blockFiles: file sharing with IPFS and Ethereum ownership records",
     overview:
-      "BlockFiles is a Web3 document product designed for people who need verifiable ownership and resilient file access without relying on a single cloud vendor.",
+      "blockFiles explores how to keep file payloads on IPFS while recording compact ownership references on Ethereum through a clean React web interface.",
     problem:
-      "Traditional file systems centralize trust and make it hard to prove file ownership history, especially when multiple users upload and share sensitive documents.",
+      "Centralized storage relies on a single provider's logs for provenance, while bare IPFS hashes are awkward to manage without a structured application layer.",
     approach:
-      "I used IPFS for content-addressed storage and Ethereum for ownership metadata so every file reference can be validated and traced across updates.",
+      "Pin uploaded files to IPFS to obtain a deterministic CID, then anchor the CID and uploader reference in an Ethereum smart contract.",
     architecture: [
-      "React client for upload, file browsing, and search experience.",
-      "Node.js API layer for validation, metadata mapping, and auth workflows.",
-      "IPFS as decentralized object storage with CID-based retrieval.",
-      "Ethereum smart contract to anchor ownership and file provenance.",
+      "React client for file upload and CID inspection.",
+      "IPFS pinning and gateway retrieval for content-addressed payloads.",
+      "Ethereum smart contract in Solidity for ownership references.",
+      "Local-use and deployment branches maintained in the repository.",
     ],
     whatIBuilt: [
-      "Secure upload flow that pins files to IPFS and returns stable CIDs.",
-      "Contract interactions to register ownership events and history.",
-      "Search and retrieval flow that maps metadata to stored CIDs.",
-      "Project UI for upload status, ownership visibility, and quick access.",
+      "Browser upload flow that pins files to IPFS and returns CIDs.",
+      "Smart contract interactions to register file references on Ethereum.",
+      "Interface for browsing uploaded records and opening gateway links.",
+      "Separate repository branches for local setup and Vercel deployment.",
     ],
     challengesTradeoffs:
-      "Blockchain writes introduce latency and gas costs, so I balanced on-chain guarantees with off-chain metadata caching to keep UX responsive.",
+      "On-chain writes add wallet confirmation latency and gas costs, so raw file bytes stay on IPFS while only compact CID references go to the contract.",
     results:
-      "Delivered a working decentralized file platform with tamper-evident ownership records and practical search workflows for real document usage.",
+      "Shipped a working IPFS and Ethereum file-sharing prototype with a live web demo and public source repository.",
     image: "/images/projects/BF.png",
-    imageAlt: "BlockFiles project cover - decentralized IPFS and Ethereum storage",
-    liveUrl: "https://blockfiles.vercel.app",
-    codeRepository: "https://github.com/Sandesh13fr",
+    imageAlt: "blockFiles project cover showing IPFS and Ethereum storage",
+    liveUrl: "https://blockfiles.vercel.app/",
+    codeRepository: "https://github.com/Sandesh13fr/blockFiles",
     programmingLanguage: ["JavaScript", "Solidity"],
-    techStack: ["React", "Node.js", "IPFS", "Ethereum", "Tailwind CSS"],
+    techStack: ["React", "IPFS", "Ethereum", "Solidity", "Node.js"],
     highlights: [
-      "Uses Ethereum-backed ownership records for tamper-evident file metadata.",
-      "Stores document payloads on IPFS to reduce centralized dependency.",
-      "Adds AI-assisted search to find relevant content across uploaded documents.",
+      "Stores file bytes on IPFS using content-addressed CIDs.",
+      "Records ownership references through an Ethereum smart contract.",
+      "Includes both local development and hosted deployment branches.",
     ],
   },
   {
@@ -107,7 +107,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
       "TCalc shipped as an open-source VS Code extension and CLI with installable packages, automated checks, and an experimental MCP integration. Developers can inspect context pressure before starting an AI coding session.",
     image: "/images/projects/tcalc.png",
     imageAlt: "TCalc logo on a dark background",
-    liveUrl: "https://tcalc-one.vercel.app/",
+    liveUrl: "https://tcalc.younix.xyz/",
     codeRepository: "https://github.com/Sandesh13fr/TCalc",
     programmingLanguage: ["TypeScript"],
     techStack: [
@@ -174,138 +174,6 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
       "Turns footage into timestamped evidence instead of unsupported conclusions.",
       "Keeps provenance, uncertainty, and review status attached to each observation.",
       "Supports search, grounded chat, packet review, and a PDF handoff.",
-    ],
-  },
-  {
-    slug: "moodify",
-    name: "Moodify",
-    title: "Spotify API Emotion Music App | Moodify",
-    shortDescription:
-      "AI-based emotion-aware music player using Spotify APIs, OAuth 2.0, and optimized backend performance.",
-    description:
-      "Moodify is an emotion-aware music application that maps user mood to Spotify-powered recommendations, combining secure OAuth and optimized APIs for responsive listening experiences.",
-    targetKeyword: "Spotify API emotion music app",
-    h1: "Moodify: a Spotify API emotion music app for mood-driven listening",
-    overview:
-      "Moodify helps users discover songs based on emotional context by combining mood input signals with personalized Spotify recommendation flows.",
-    problem:
-      "Most music apps optimize for genre and popularity, but they do not adapt quickly to how users feel in a specific moment.",
-    approach:
-      "I designed a mood-to-music pipeline that translates user emotion states into recommendation parameters sent through Spotify APIs.",
-    architecture: [
-      "React frontend for mood selection, playback controls, and session state.",
-      "Node.js service to handle OAuth 2.0 token lifecycle and API orchestration.",
-      "Spotify Web API integration for recommendations and playback metadata.",
-      "Optional ML/mood mapping layer to convert emotions to music features.",
-    ],
-    whatIBuilt: [
-      "Spotify OAuth login and refresh token handling.",
-      "Mood selector UI with recommendation trigger flow.",
-      "Playlist and track recommendation endpoints with fallback logic.",
-      "Performance tuning for lower API response latency.",
-    ],
-    challengesTradeoffs:
-      "Spotify rate limits and token expiration required robust retry/token refresh logic, and mood mapping accuracy needed practical heuristics over perfect ML precision.",
-    results:
-      "Built a production-style emotion-aware recommendation experience that is fast, stable, and personalized for daily listening.",
-    image: "/images/projects/mate.png",
-    imageAlt: "Moodify project cover - emotion-aware Spotify music app",
-    liveUrl: "https://github.com/Sandesh13fr",
-    codeRepository: "https://github.com/Sandesh13fr",
-    programmingLanguage: ["JavaScript", "Python"],
-    techStack: ["React", "Node.js", "Spotify API", "OAuth 2.0"],
-    highlights: [
-      "Connects mood detection signals with Spotify recommendation flows.",
-      "Implements OAuth 2.0 for secure account linking and scoped playback access.",
-      "Improves backend response times for smoother playlist interactions.",
-    ],
-  },
-  {
-    slug: "offramp",
-    name: "OffRamp",
-    title: "AI Food Swap App | OffRamp",
-    shortDescription:
-      "AI-powered platform that suggests personalized food swaps for practical and sustainable diet transitions.",
-    description:
-      "OffRamp helps people transition between diets with practical AI-generated swaps in real time, focusing on realistic alternatives instead of rigid meal plans.",
-    targetKeyword: "AI food swap app",
-    h1: "OffRamp: an AI food swap app for sustainable diet transitions",
-    overview:
-      "OffRamp is a behavior-first nutrition product that gives realistic food substitutions so users can improve diet quality without strict meal plans.",
-    problem:
-      "People abandon diet goals when food decisions are complex or culturally mismatched, especially during daily high-friction meal choices.",
-    approach:
-      "I built an AI recommendation workflow that suggests immediate, context-aware food swaps based on user preference and diet goals.",
-    architecture: [
-      "React interface for meal context input and swap recommendations.",
-      "FastAPI backend for recommendation inference and response scoring.",
-      "PostgreSQL for user preferences, nutrition mapping, and feedback loops.",
-      "Containerized deployment pipeline using Docker for portability.",
-    ],
-    whatIBuilt: [
-      "User flow for entering current food intent and target constraints.",
-      "Recommendation engine endpoint returning instant swap alternatives.",
-      "Preference persistence and feedback capture for better suggestions.",
-      "Core UI for suggestion cards and decision support at meal time.",
-    ],
-    challengesTradeoffs:
-      "Balancing nutritional quality with cultural relevance required weighted ranking logic, where user adoption mattered as much as theoretical diet optimality.",
-    results:
-      "Delivered a usable AI diet assistant prototype that reduces decision fatigue and supports long-term adherence through practical swaps.",
-    image: "/images/projects/OR.png",
-    imageAlt: "OffRamp project cover - AI-powered food swap recommendations",
-    liveUrl: "https://github.com/Sandesh13fr/C4C_OffRamp",
-    codeRepository: "https://github.com/Sandesh13fr/C4C_OffRamp",
-    programmingLanguage: ["Python", "JavaScript"],
-    techStack: ["FastAPI", "React", "PostgreSQL", "Docker"],
-    highlights: [
-      "Generates personalized food swap suggestions at decision time.",
-      "Supports culturally relevant substitutions to improve long-term adherence.",
-      "Prioritizes practical behavior change over strict one-size-fits-all plans.",
-    ],
-  },
-  {
-    slug: "findxvision",
-    name: "FindXVision",
-    title: "Missing Person Platform | FindXVision",
-    shortDescription:
-      "Community-driven missing person platform with searchable records and real-time case status updates.",
-    description:
-      "FindXVision is a community platform to help locate missing persons by combining accessible reporting, smart discovery workflows, and real-time updates.",
-    targetKeyword: "missing person platform",
-    h1: "FindXVision: a missing person platform powered by community action",
-    overview:
-      "FindXVision is a public-interest platform that helps families and volunteers share, track, and discover missing-person cases faster.",
-    problem:
-      "Case details are often fragmented across channels, making updates inconsistent and reducing the chance of timely community response.",
-    approach:
-      "I implemented a centralized case workflow with structured records, search tools, and update channels so communities can collaborate effectively.",
-    architecture: [
-      "React web frontend for reporting, search, and case detail views.",
-      "Node.js/Express API for case CRUD workflows and moderation logic.",
-      "MongoDB data layer for flexible case profile and update schemas.",
-      "Deployment setup for reliable public access and fast indexing.",
-    ],
-    whatIBuilt: [
-      "Missing-person reporting flow with normalized profile fields.",
-      "Search and filter experience for case discovery and prioritization.",
-      "Case update timeline for real-time status communication.",
-      "Community-facing interface designed for accessibility and speed.",
-    ],
-    challengesTradeoffs:
-      "Data quality and moderation safety required guardrails so urgent information stays actionable while reducing noise and false reports.",
-    results:
-      "Shipped a community-ready platform that improves visibility of missing-person cases and supports coordinated follow-up updates.",
-    image: "/images/projects/FXV.png",
-    imageAlt: "FindXVision project cover - missing person community platform",
-    liveUrl: "https://findxvision.vercel.app",
-    codeRepository: "https://github.com/Sandesh13fr/FindXVision",
-    programmingLanguage: ["JavaScript"],
-    techStack: ["React", "Node.js", "Express", "MongoDB"],
-    highlights: [
-      "Enables structured missing-person reporting and collaborative updates.",
-      "Provides searchable profiles to improve discoverability across cases.",
-      "Supports real-time status tracking to keep families and volunteers informed.",
     ],
   },
 ];

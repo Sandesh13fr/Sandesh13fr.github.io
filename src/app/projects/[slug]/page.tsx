@@ -1,7 +1,8 @@
 import { Container } from "@/components/common/Container";
-import Return from "@/components/ui/Return";
+import { Footer } from "@/components/layout/Footer";
 import { getProjectBySlug } from "@/lib/projects";
 import { constructMetadata, siteConfig } from "@/lib/site-config";
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,56 +59,80 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <Container className="space-y-8">
+    <Container className="space-y-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
       />
 
-      <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground font-mono">
+      <nav
+        aria-label="Breadcrumb"
+        className="text-xs text-muted-foreground font-mono"
+      >
         <ol className="flex items-center gap-2">
           <li>
             <Link href="/" className="hover:text-primary transition-colors">
-              Home
+              home
             </Link>
           </li>
-          <li>/</li>
+          <li aria-hidden="true" className="opacity-40">
+            /
+          </li>
           <li>
-            <Link href="/#projects-heading" className="hover:text-primary transition-colors">
-              Projects
+            <Link
+              href="/projects"
+              className="hover:text-primary transition-colors"
+            >
+              projects
             </Link>
           </li>
-          <li>/</li>
-          <li className="text-foreground">{project.name}</li>
+          <li aria-hidden="true" className="opacity-40">
+            /
+          </li>
+          <li className="text-foreground lowercase">{project.name}</li>
         </ol>
       </nav>
 
-      <Return />
-
       <header className="space-y-4">
-        <h1 className="text-2xl md:text-3xl font-medium tracking-tight text-foreground">
+        <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground text-balance">
           {project.h1}
         </h1>
-        <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl">
+        <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-[65ch] text-pretty">
           {project.description}
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          {project.liveUrl && (
+            <Link
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-xs md:text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 transition-[background-color,transform] duration-150 ease-out active:scale-[0.96]"
+            >
+              <span>Open live project</span>
+              <ExternalLink className="size-3.5" aria-hidden="true" />
+            </Link>
+          )}
+          {project.codeRepository && (
+            <Link
+              href={project.codeRepository}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-border/70 bg-card/40 px-3.5 py-2 text-xs md:text-sm font-medium text-foreground hover:border-primary/50 hover:text-primary transition-[border-color,color,transform] duration-150 ease-out active:scale-[0.96]"
+            >
+              <Github className="size-3.5" aria-hidden="true" />
+              <span>Source code</span>
+            </Link>
+          )}
           <Link
-            href="/#projects-heading"
-            className="inline-flex items-center rounded-lg border border-border/60 px-3 py-2 text-sm text-foreground hover:border-primary/50 hover:text-primary transition-colors"
+            href="/projects"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-3.5 py-2 text-xs md:text-sm text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
           >
-            Back to Homepage Projects Section
-          </Link>
-          <Link
-            href="/contact"
-            className="inline-flex items-center rounded-lg border border-border/60 px-3 py-2 text-sm text-foreground hover:border-primary/50 hover:text-primary transition-colors"
-          >
-            Work With Me / Contact
+            <span>All projects</span>
           </Link>
         </div>
       </header>
 
-      <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden border border-border/50 bg-card/20">
+      <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-card/20 img-outline">
         <Image
           src={project.image}
           alt={project.imageAlt}
@@ -125,7 +150,9 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         >
           Overview
         </h2>
-        <p className="text-sm text-muted-foreground leading-relaxed">{project.overview}</p>
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch] text-pretty">
+          {project.overview}
+        </p>
       </section>
 
       <section className="space-y-3" aria-labelledby="project-problem">
@@ -135,7 +162,9 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         >
           Problem
         </h2>
-        <p className="text-sm text-muted-foreground leading-relaxed">{project.problem}</p>
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch] text-pretty">
+          {project.problem}
+        </p>
       </section>
 
       <section className="space-y-3" aria-labelledby="project-approach">
@@ -145,7 +174,9 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         >
           Approach
         </h2>
-        <p className="text-sm text-muted-foreground leading-relaxed">{project.approach}</p>
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch] text-pretty">
+          {project.approach}
+        </p>
       </section>
 
       <section className="space-y-3" aria-labelledby="project-architecture">
@@ -155,9 +186,17 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         >
           Architecture
         </h2>
-        <ul className="space-y-2 text-sm text-muted-foreground">
+        <ul className="space-y-2 text-sm text-muted-foreground max-w-[65ch]">
           {project.architecture.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} className="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="font-mono text-xs text-primary pt-0.5 select-none"
+              >
+                ·
+              </span>
+              <span className="leading-relaxed text-pretty">{item}</span>
+            </li>
           ))}
         </ul>
       </section>
@@ -167,11 +206,19 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           id="project-built"
           className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
         >
-          What I Built
+          What I built
         </h2>
-        <ul className="space-y-2 text-sm text-muted-foreground">
+        <ul className="space-y-2 text-sm text-muted-foreground max-w-[65ch]">
           {project.whatIBuilt.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} className="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="font-mono text-xs text-primary pt-0.5 select-none"
+              >
+                ·
+              </span>
+              <span className="leading-relaxed text-pretty">{item}</span>
+            </li>
           ))}
         </ul>
       </section>
@@ -181,9 +228,9 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           id="project-challenges"
           className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
         >
-          Challenges & Tradeoffs
+          Challenges and tradeoffs
         </h2>
-        <p className="text-sm text-muted-foreground leading-relaxed">
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch] text-pretty">
           {project.challengesTradeoffs}
         </p>
       </section>
@@ -193,9 +240,11 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           id="project-results"
           className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
         >
-          Results
+          Outcome
         </h2>
-        <p className="text-sm text-muted-foreground leading-relaxed">{project.results}</p>
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch] text-pretty">
+          {project.results}
+        </p>
       </section>
 
       <section className="space-y-3" aria-labelledby="project-stack">
@@ -203,11 +252,14 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           id="project-stack"
           className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
         >
-          Tech Stack
+          Tech stack
         </h2>
-        <ul className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+        <ul className="flex flex-wrap gap-2 text-xs text-foreground/85">
           {project.techStack.map((item) => (
-            <li key={item} className="rounded-md border border-border/50 px-2 py-1">
+            <li
+              key={item}
+              className="rounded-md border border-border/60 bg-card/40 px-2.5 py-1"
+            >
               {item}
             </li>
           ))}
@@ -221,36 +273,39 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         >
           Links
         </h2>
-        <div className="flex flex-wrap gap-3 text-sm">
-          <Link
-            href="/#projects-heading"
-            className="text-primary hover:underline underline-offset-4"
-          >
-            Back to homepage Projects section
-          </Link>
-          <Link href="/contact" className="text-primary hover:underline underline-offset-4">
-            Work with me
-          </Link>
-          <Link
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline underline-offset-4"
-          >
-            Live project
-          </Link>
+        <div className="flex flex-wrap gap-4 font-mono text-xs">
+          {project.liveUrl && (
+            <Link
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-primary hover:underline underline-offset-4"
+            >
+              <span>Live project</span>
+              <ArrowUpRight className="size-3" aria-hidden="true" />
+            </Link>
+          )}
           {project.codeRepository && (
             <Link
               href={project.codeRepository}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 text-primary hover:underline underline-offset-4"
             >
-              Source code
+              <span>Source code</span>
+              <ArrowUpRight className="size-3" aria-hidden="true" />
             </Link>
           )}
+          <Link
+            href="/projects"
+            className="text-muted-foreground hover:text-primary hover:underline underline-offset-4"
+          >
+            Back to all projects
+          </Link>
         </div>
       </section>
+
+      <Footer />
     </Container>
   );
 }

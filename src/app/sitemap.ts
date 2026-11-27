@@ -1,4 +1,4 @@
-import { PROJECT_SLUGS } from "@/lib/projects";
+import { PORTFOLIO_PROJECTS } from "@/lib/portfolio-projects";
 import { siteConfig } from "@/lib/site-config";
 import type { MetadataRoute } from "next";
 
@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: baseDate,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${siteConfig.url}/projects`,
+      lastModified: baseDate,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     {
       url: `${siteConfig.url}/stuffs`,
@@ -61,12 +67,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const projectRoutes: MetadataRoute.Sitemap = PROJECT_SLUGS.map((slug) => ({
-    url: `${siteConfig.url}/projects/${slug}`,
-    lastModified: baseDate,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
+  const projectRoutes: MetadataRoute.Sitemap = PORTFOLIO_PROJECTS.flatMap(
+    (project) => project.detailPath
+      ? [{
+          url: `${siteConfig.url}${project.detailPath}`,
+          lastModified: baseDate,
+          changeFrequency: "monthly",
+          priority: 0.8,
+        }]
+      : [],
+  );
 
   return [...staticRoutes, ...projectRoutes];
 }

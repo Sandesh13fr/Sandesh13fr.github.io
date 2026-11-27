@@ -2,23 +2,20 @@
 
 import { useEffect, useState } from "react";
 
+const indiaTimeFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Kolkata",
+  hour: "numeric",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: true,
+});
+
 export default function TimeDisplay() {
   const [time, setTime] = useState("");
 
   useEffect(() => {
     const updateTime = () => {
-      const now = new Date();
-      const zoned = new Date(
-        now.toLocaleString("en-US", { timeZone: "Asia/Dhaka" })
-      );
-
-      const h24 = zoned.getHours();
-      const h12 = h24 % 12 || 12;
-      const m = zoned.getMinutes().toString().padStart(2, "0");
-      const s = zoned.getSeconds().toString().padStart(2, "0");
-      const ampm = h24 >= 12 ? "PM" : "AM";
-
-      setTime(`${h12}:${m}:${s} ${ampm}`);
+      setTime(indiaTimeFormatter.format(new Date()));
     };
 
     updateTime();
@@ -34,7 +31,7 @@ export default function TimeDisplay() {
         {time}
       </span>
       <span className="text-[12px] text-muted-foreground tracking-normal">
-        // GMT+6
+        // IST
       </span>
     </span>
   );

@@ -1,68 +1,69 @@
-"use client";
+import { PROJECT_STACK_ADDITIONS, STACK } from "@/lib/config";
+import type { IconType } from "react-icons";
 
-import { Button } from "@/components/ui/Button";
-import { STACK } from "@/lib/config";
-import { motion } from "framer-motion";
+type TechItem = { name: string; icon?: IconType; color: string };
 
-export function StackList() {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.03,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, scale: 0.9 },
-    show: { opacity: 1, scale: 1 },
-  };
-
+function TechBadges({ items }: { items: readonly TechItem[] }) {
   return (
-    <section className="mb-16 w-full">
-      <h2 className="text-sm font-mono text-muted-foreground mb-6 uppercase tracking-wider pl-1 md:pl-0">
-        Tech Stack
-      </h2>
-
-      <motion.div
-        variants={container}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-50px" }}
-        className="flex flex-wrap gap-2 md:gap-2.5"
-      >
-        {STACK.map((tech) => (
-          <TechBadge key={tech.name} item={tech} variants={item} />
-        ))}
-      </motion.div>
-    </section>
+    <ul className="flex flex-wrap gap-2">
+      {items.map((tech) => {
+        const Icon = tech.icon;
+        const isMonochrome = tech.color === "currentColor";
+        return (
+          <li
+            key={tech.name}
+            className="inline-flex items-center gap-2 rounded-md border border-border/60 bg-card/50 px-3 py-1.5 text-xs text-foreground/85 md:text-sm whitespace-nowrap"
+          >
+            {Icon ? (
+              <Icon
+                aria-hidden="true"
+                className={`size-4 shrink-0 ${
+                  isMonochrome ? "text-foreground" : ""
+                }`}
+                style={isMonochrome ? undefined : { color: tech.color }}
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="size-2.5 rounded-full shrink-0"
+                style={{
+                  backgroundColor: isMonochrome
+                    ? "currentColor"
+                    : tech.color,
+                }}
+              />
+            )}
+            <span>{tech.name}</span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
-function TechBadge({
-  item,
-  variants,
-}: {
-  item: (typeof STACK)[0];
-  variants: any;
-}) {
-  const Icon = item.icon;
+export function StackList() {
   return (
-    <motion.div variants={variants}>
-      <Button
-        variant="ghost"
-        className="group h-auto py-2 px-3 md:px-4 bg-card/50 hover:bg-primary/5 border border-border/50 hover:border-primary/20 cursor-default gap-2.5 font-normal transition-all duration-300 shadow-sm hover:shadow-md"
+    <section className="mb-14 md:mb-16 w-full" aria-labelledby="stack-heading">
+      <h2
+        id="stack-heading"
+        className="mb-5 text-sm font-mono uppercase tracking-wider text-muted-foreground"
       >
-        <Icon
-          className="h-4 w-4 md:h-4.5 md:w-4.5 transition-transform duration-300 group-hover:scale-110"
-          style={{ color: item.color }}
-        />
-        <span className="text-xs md:text-[14px] text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-          {item.name}
-        </span>
-      </Button>
-    </motion.div>
+        Tech stack
+      </h2>
+
+      <TechBadges items={STACK} />
+      <details className="group mt-4">
+        <summary className="w-fit cursor-pointer list-none rounded-md text-xs font-mono text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+          More tools used across projects
+          <span className="ms-1.5 tabular-nums group-open:hidden">
+            (+{PROJECT_STACK_ADDITIONS.length})
+          </span>
+          <span className="ms-1.5 hidden group-open:inline">(hide)</span>
+        </summary>
+        <div className="pt-3.5">
+          <TechBadges items={PROJECT_STACK_ADDITIONS} />
+        </div>
+      </details>
+    </section>
   );
 }
