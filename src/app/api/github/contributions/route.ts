@@ -93,7 +93,7 @@ export async function GET(request: NextRequest) {
     <h1>github contributions api</h1>
     <p>this endpoint fetches contribution data from github&apos;s graphql api for <a href="${SITE_URL}">${SITE_URL}</a>.</p>
     <p>it returns a contribution calendar as <code>JSON</code> and is meant to be consumed by the site, not opened directly.</p>
-    <p>to avoid rate limiting, no github request is made for this page view. you can close this tab now 👋</p>
+    <p>to avoid rate limiting, no github request is made for this page view. you can close this tab now.</p>
   </div>
 </body>
 </html>`;
@@ -108,14 +108,14 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const username = process.env.GITHUB_USERNAME;
+    const username = process.env.GITHUB_USERNAME || "Sandesh13fr";
     const token = process.env.GITHUB_TOKEN;
 
-    if (!username || !token) {
+    if (!token) {
       console.error("github env vars missing");
       return NextResponse.json(
         { error: "github credentials not configured" },
-        { status: 500 }
+        { status: 503 }
       );
     }
 
@@ -123,13 +123,14 @@ export async function GET(request: NextRequest) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "User-Agent": "Sandesh13fr-Portfolio",
         Authorization: `bearer ${token}`,
       },
       body: JSON.stringify({
         query,
         variables: { login: username },
       }),
-      cache: "no-store",
+      next: { revalidate: 3600 },
     });
 
     const json = await res.json();
@@ -138,7 +139,7 @@ export async function GET(request: NextRequest) {
       console.error("github graphql error", json.errors || json);
       return NextResponse.json(
         { error: "failed to fetch contributions" },
-        { status: 500 }
+        { status: 502 }
       );
     }
 
@@ -148,11 +149,15 @@ export async function GET(request: NextRequest) {
     if (!calendar) {
       return NextResponse.json(
         { error: "no contribution data" },
-        { status: 500 }
+        { status: 502 }
       );
     }
 
-    return NextResponse.json(calendar);
+    return NextResponse.json(calendar, {
+      headers: {
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    });
   } catch (error) {
     console.error("github contributions route error", error);
     return NextResponse.json(

@@ -192,7 +192,7 @@ export function CustomScrollArea({
       <div
         ref={containerRef}
         onScroll={handleScroll}
-        className="overflow-x-auto scrollbar-hide touch-pan-x"
+        className="overflow-x-auto overscroll-x-contain scrollbar-hide touch-pan-x"
       >
         <div ref={contentRef} className="inline-flex min-w-full">
           {children}
@@ -206,7 +206,7 @@ export function CustomScrollArea({
           className={cn(
             "relative h-1.5 mt-3 mx-1 rounded-full cursor-pointer select-none touch-none",
             "bg-muted/40 dark:bg-muted/20",
-            "transition-all duration-300",
+            "transition-[opacity,height] duration-200 ease-out",
             isHovering || isDragging ? "opacity-100 h-2" : "opacity-60",
             trackClassName
           )}

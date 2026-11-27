@@ -3,9 +3,9 @@ import { StuffsGrid } from "@/components/integrations/Stuffs";
 import { constructMetadata } from "@/lib/site-config";
 
 export const metadata = constructMetadata({
-  title: "Stuffs Im Into | Sandesh Dawkhar",
+  title: "Stuffs I'm Into | Sandesh Dawkhar",
   description:
-    "Books, playlists, and links that influence how I build products\u2014curated notes, recommendations, and learning resources.",
+    "Books, playlists, anime, and watch history that I keep coming back to outside of engineering work.",
   pathname: "/stuffs",
 });
 

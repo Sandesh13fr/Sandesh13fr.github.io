@@ -10,14 +10,13 @@ export default function NotFound() {
 
   useEffect(() => {
     let iteration = 0;
-    let interval: NodeJS.Timeout;
     const chars = "0123456789XY#@%";
 
-    interval = setInterval(() => {
+    const interval = setInterval(() => {
       setDisplayText((prev) =>
         prev
           .split("")
-          .map((letter, index) => {
+          .map((_, index) => {
             if (index < iteration) {
               return targetText[index];
             }
@@ -37,7 +36,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-background text-foreground overflow-hidden">
+    <div className="min-h-[100dvh] flex flex-col items-center justify-center p-6 text-center bg-background text-foreground overflow-hidden">
       <div className="flex items-center gap-4 md:gap-6 mb-6">
         <div className="relative w-24 h-24 md:w-32 md:h-32">
           <Image
@@ -49,13 +48,13 @@ export default function NotFound() {
           />
         </div>
 
-        <h1 className="text-7xl md:text-9xl font-mono font-bold tracking-tighter text-foreground">
+        <h1 className="text-7xl md:text-9xl font-mono font-bold tracking-tighter tabular-nums text-foreground">
           {displayText}
         </h1>
       </div>
 
       <p className="text-muted-foreground text-sm md:text-base mb-6">
-        you probably lost in the universe
+        looks like you took a wrong turn somewhere.
       </p>
 
       <Return animate={false} />

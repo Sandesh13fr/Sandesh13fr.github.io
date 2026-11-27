@@ -1,4 +1,5 @@
 import { Container } from "@/components/common/Container";
+import { Footer } from "@/components/layout/Footer";
 import Return from "@/components/ui/Return";
 import { constructMetadata, siteConfig } from "@/lib/site-config";
 
@@ -6,29 +7,29 @@ const FAQS = [
   {
     question: "What should a software engineer portfolio include?",
     answer:
-      "A strong portfolio should include a clear value proposition, one primary H1, technical project case studies, measurable outcomes, a concise resume, and a direct contact path.",
+      "A clear summary of what you build, one H1 per page, technical project writeups that explain architecture and tradeoffs, a readable resume, and a direct way to reach you.",
   },
   {
-    question: "How many projects should I put in my portfolio?",
+    question: "How many projects should I put on the homepage?",
     answer:
-      "Three to five strong projects are usually enough. Focus on depth, architecture decisions, and outcomes rather than listing many shallow demos.",
+      "Three to five featured projects on the homepage is plenty. Link out to a full project index for everything else so the landing page stays easy to scan.",
   },
   {
-    question: "GitHub vs portfolio website: which is better?",
+    question: "GitHub profile vs portfolio website: which one matters more?",
     answer:
-      "They serve different goals. GitHub proves coding activity, while a portfolio site explains problem-solving, business impact, and technical tradeoffs.",
+      "They do different jobs. GitHub shows commit history and raw source code, while your portfolio explains why a project exists, what tradeoffs you made, and what is a prototype versus production code.",
   },
   {
-    question: "Should I add a blog to my developer portfolio?",
+    question: "Is it worth writing case studies for side projects?",
     answer:
-      "Yes, if you can publish useful technical content consistently. Blog posts help you rank for long-tail terms and demonstrate communication quality.",
+      "Yes, especially when a repository takes effort to run locally. A short writeup covering the problem, architecture, and honest limitations tells an engineer much more than a screenshot.",
   },
 ];
 
 export const metadata = constructMetadata({
   title: "Software Engineer Portfolio Checklist | Sandesh Dawkhar",
   description:
-    "A practical checklist to improve developer portfolio SEO, project storytelling, metadata, and structured data.",
+    "Notes and checklist on structuring a developer portfolio for fast scanning, honest project writeups, and clean technical metadata.",
   pathname: "/blog/software-engineer-portfolio-checklist",
   type: "article",
 });
@@ -39,7 +40,7 @@ export default function PortfolioChecklistPage() {
     "@type": "Article",
     headline: "Software Engineer Portfolio Checklist",
     description:
-      "A practical checklist for building a portfolio that ranks and converts.",
+      "Notes and checklist on structuring a developer portfolio for fast scanning and honest project writeups.",
     author: {
       "@type": "Person",
       name: "Sandesh Dawkhar",
@@ -66,7 +67,7 @@ export default function PortfolioChecklistPage() {
   };
 
   return (
-    <Container className="space-y-8">
+    <Container className="space-y-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -78,57 +79,90 @@ export default function PortfolioChecklistPage() {
 
       <Return href="/" label="home" />
 
-      <article className="space-y-5">
+      <article className="space-y-8 max-w-[65ch]">
         <header className="space-y-2">
-          <h1 className="text-2xl md:text-3xl font-medium tracking-tight text-foreground">
-            Software Engineer Portfolio Checklist
+          <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground text-balance">
+            Software engineer portfolio checklist
           </h1>
-          <p className="text-sm text-muted-foreground">
-            A practical SEO and content checklist for developer portfolios.
+          <p className="text-sm md:text-base text-muted-foreground leading-relaxed text-pretty">
+            The checklist I use to keep this site fast, scannable, and honest
+            about what I&apos;ve built.
           </p>
         </header>
 
-        <section className="space-y-3">
-          <h2 className="text-sm font-mono uppercase tracking-wider text-muted-foreground">
-            Core Checklist
+        <section className="space-y-3" aria-labelledby="core-checklist-heading">
+          <h2
+            id="core-checklist-heading"
+            className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
+          >
+            Core checklist
           </h2>
           <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed">
-            <li>- One clear H1 and clean heading hierarchy on every page.</li>
-            <li>- Self-referencing canonical URLs and indexable metadata.</li>
-            <li>- Project pages with deep technical writeups and outcomes.</li>
-            <li>- Structured data for Person, WebSite, Article, and SoftwareSourceCode.</li>
-            <li>- Internal links from homepage sections to rankable project URLs.</li>
-            <li>- Fast loading above-the-fold content with stable layout.</li>
-            <li>- Robots and sitemap configured through App Router metadata routes.</li>
+            <li className="flex items-start gap-2.5">
+              <span aria-hidden="true" className="font-mono text-primary">·</span>
+              <span>One clear H1 and a descending heading hierarchy on every route.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span aria-hidden="true" className="font-mono text-primary">·</span>
+              <span>Self-referencing canonical URLs and accurate Open Graph metadata.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span aria-hidden="true" className="font-mono text-primary">·</span>
+              <span>A short homepage selection that links to a complete project list and case studies.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span aria-hidden="true" className="font-mono text-primary">·</span>
+              <span>Upfront labels for prototypes, hackathons, forks, and confidential work.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span aria-hidden="true" className="font-mono text-primary">·</span>
+              <span>Structured data for Person, WebSite, Article, and SoftwareSourceCode.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span aria-hidden="true" className="font-mono text-primary">·</span>
+              <span>App Router robots.txt and sitemap.xml routes generated from project data.</span>
+            </li>
           </ul>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="text-sm font-mono uppercase tracking-wider text-muted-foreground">
-            Why This Matters
+        <section className="space-y-3" aria-labelledby="why-it-matters-heading">
+          <h2
+            id="why-it-matters-heading"
+            className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
+          >
+            Why I keep it simple
           </h2>
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            Recruiters and search engines both need clarity. When your portfolio
-            has strong semantic structure, crawlable content, and detailed project
-            pages, it becomes easier to rank for long-tail technical terms and
-            easier for humans to evaluate your engineering depth quickly.
+          <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+            Hiring managers and engineering leads rarely have more than a minute
+            on a first pass. Keeping the homepage compact, putting real
+            constraints in the case studies, and avoiding inflated claims makes
+            it much easier for someone technical to evaluate your work.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="text-sm font-mono uppercase tracking-wider text-muted-foreground">
-            FAQ
+        <section className="space-y-4" aria-labelledby="faq-section-heading">
+          <h2
+            id="faq-section-heading"
+            className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
+          >
+            Common questions
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-5">
             {FAQS.map((faq) => (
-              <div key={faq.question} className="space-y-1">
-                <h3 className="text-base font-medium text-foreground">{faq.question}</h3>
-                <p className="text-sm text-muted-foreground">{faq.answer}</p>
+              <div key={faq.question} className="space-y-1.5">
+                <h3 className="text-base font-medium text-foreground text-balance">
+                  {faq.question}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+                  {faq.answer}
+                </p>
               </div>
             ))}
           </div>
         </section>
       </article>
+
+      <Footer />
     </Container>
   );
 }

@@ -5,18 +5,29 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "default" | "outline" | "ghost";
   size?: "default" | "sm" | "icon";
+  static?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "default", size = "default", ...props }, ref) => {
+  (
+    {
+      className,
+      variant = "default",
+      size = "default",
+      static: isStatic = false,
+      ...props
+    },
+    ref
+  ) => {
     return (
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+          !isStatic && "enabled:active:scale-[0.96]",
 
           variant === "default" &&
-            "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm hover:shadow-[0_0_20px_-5px_hsl(var(--primary)/0.3)]",
+            "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm hover:shadow-[0_4px_16px_-4px_hsl(var(--primary)/0.35)]",
 
           variant === "outline" &&
             "border border-input bg-background hover:bg-primary/5 hover:border-primary/50 hover:text-primary",

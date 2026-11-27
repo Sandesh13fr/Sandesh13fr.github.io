@@ -71,12 +71,15 @@ export function ActivitySection({ initialActivity }: ActivitySectionProps) {
 
   if (!activity || !activity.isActive || !activity.data) {
     return (
-      <section className="mb-10" aria-label="Live activity">
-        <p className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
-          activity
-        </p>
-        <p className="text-xs text-muted-foreground pl-1 md:pl-0">
-          Live Discord activity appears here when available.
+      <section className="mb-14 md:mb-16" aria-labelledby="activity-heading">
+        <h2
+          id="activity-heading"
+          className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider"
+        >
+          Activity
+        </h2>
+        <p className="text-xs md:text-sm text-muted-foreground">
+          No live editor or game session right now.
         </p>
       </section>
     );
@@ -85,14 +88,17 @@ export function ActivitySection({ initialActivity }: ActivitySectionProps) {
   const data = activity.data;
 
   return (
-    <section className="mb-10">
-      <p className="text-sm font-mono text-muted-foreground mb-2 uppercase tracking-wider pl-1 md:pl-0">
-        activity
-      </p>
+    <section className="mb-14 md:mb-16" aria-labelledby="activity-heading">
+      <h2
+        id="activity-heading"
+        className="text-sm font-mono text-muted-foreground mb-3 uppercase tracking-wider"
+      >
+        Activity
+      </h2>
 
       <div className="flex flex-wrap items-center gap-3 text-xs md:text-sm text-muted-foreground">
         {data.largeImage && (
-          <div className="relative h-9 w-9 md:h-10 md:w-10 overflow-hidden rounded-lg border border-white/10 flex-shrink-0">
+          <div className="relative h-9 w-9 md:h-10 md:w-10 overflow-hidden rounded-lg img-outline shrink-0">
             <Image
               src={data.largeImage}
               alt=""
@@ -106,37 +112,37 @@ export function ActivitySection({ initialActivity }: ActivitySectionProps) {
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="font-mono uppercase tracking-[0.18em] text-[10px] text-muted-foreground">
-              {activity.activityType === "PLAYING" ? "playing" : "activity"}
+            <span className="font-mono uppercase tracking-wider text-[10px] text-muted-foreground">
+              {activity.activityType === "PLAYING" ? "playing" : "active"}
             </span>
             {data.startTimestamp && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400">
-                <FaGamepad className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-emerald-500">
+                <FaGamepad className="h-3 w-3" aria-hidden="true" />
                 {elapsedTime}
               </span>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 mt-0.5">
+          <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
             <span className="font-semibold text-foreground truncate max-w-[160px] md:max-w-xs">
               {data.name}
             </span>
             {data.details && (
               <span className="text-muted-foreground truncate max-w-[220px] md:max-w-sm">
-                – {data.details}
+                · {data.details}
               </span>
             )}
             {data.state && !data.details && (
               <span className="text-muted-foreground truncate max-w-[220px] md:max-w-sm">
-                – {data.state}
+                · {data.state}
               </span>
             )}
           </div>
 
           {data.workspace && (
             <div className="mt-1">
-              <span className="text-[11px] text-muted-foreground/80">
-                project: {data.workspace}
+              <span className="font-mono text-[11px] text-muted-foreground/80">
+                workspace: {data.workspace}
               </span>
             </div>
           )}

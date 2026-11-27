@@ -5,33 +5,37 @@ import Image from "next/image";
 
 export function EducationList() {
   return (
-    <section className="mb-16 mt-8">
-      <h2 className="text-sm font-mono text-muted-foreground mb-4 uppercase tracking-wider pl-1 md:pl-0">
+    <section className="mb-14 md:mb-16" aria-labelledby="education-heading">
+      <h2
+        id="education-heading"
+        className="text-sm font-mono text-muted-foreground mb-5 uppercase tracking-wider"
+      >
         Education
       </h2>
 
       <div className="flex flex-col gap-4">
         {EDUCATION.map((item, idx) => (
-          <div key={idx} className="flex items-start gap-3 md:gap-4 rounded-lg">
-            <div className="relative h-10 w-10 md:h-12 md:w-12 flex-shrink-0 bg-white rounded-md">
+          <div key={idx} className="flex items-start gap-3.5">
+            <div className="relative h-10 w-10 shrink-0 bg-white rounded-md overflow-hidden img-outline">
               <Image
                 src={item.logo}
                 alt={item.institution}
                 fill
-                className="object-contain"
+                sizes="40px"
+                className="object-contain p-1"
               />
             </div>
 
             <div>
-              <div className="font-semibold text-foreground text-sm md:text-base">
+              <h3 className="font-medium text-foreground text-sm md:text-base">
                 {item.institution}
-              </div>
-              <div className="text-xs md:text-sm text-muted-foreground">
+              </h3>
+              <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
                 {item.degree}
-              </div>
-              <div className="text-[11px] md:text-xs text-muted-foreground mt-1">
+              </p>
+              <p className="font-mono text-xs text-muted-foreground/80 mt-1 tabular-nums">
                 {item.period}
-              </div>
+              </p>
             </div>
           </div>
         ))}

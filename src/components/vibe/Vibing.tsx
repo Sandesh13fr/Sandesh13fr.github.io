@@ -19,13 +19,7 @@ import {
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-const audioFiles = [
-  "/audio/song1.mp3",
-  // "/audio/song2.mp3",
-  // "/audio/song3.mp3",
-  // "/audio/song4.mp3",
-  // "/audio/song5.mp3",
-];
+const audioFiles = ["/audio/song1.mp3"];
 
 const cyclingImages = [
   "/images/monkeys/monkey-1.png",
@@ -103,7 +97,7 @@ export default function Vibing() {
     if (isPlaying && !isMuted) {
       const playPromise = audio.play();
       if (playPromise !== undefined) {
-        playPromise.catch((e) =>
+        playPromise.catch(() =>
           console.log("Autoplay waiting for user interaction")
         );
       }
@@ -121,7 +115,7 @@ export default function Vibing() {
       setHasEntered(true);
       setIsPlaying(true);
       setIsPreparing(false);
-    }, 800);
+    }, 600);
   };
 
   const handleTogglePlayPause = () => {
@@ -138,7 +132,9 @@ export default function Vibing() {
     setIsChangingSong(true);
     const availableSongs = audioFiles.filter((song) => song !== currentSong);
     const newSong =
-      availableSongs[Math.floor(Math.random() * availableSongs.length)];
+      availableSongs.length > 0
+        ? availableSongs[Math.floor(Math.random() * availableSongs.length)]
+        : currentSong;
 
     setIsPlaying(false);
     setTimeout(() => {
@@ -183,10 +179,10 @@ export default function Vibing() {
     return ANGRY_MESSAGES[index];
   };
 
-  if (!mounted) return <div className="h-screen w-full bg-background" />;
+  if (!mounted) return <div className="min-h-[100dvh] w-full bg-background" />;
 
   return (
-    <div className="h-screen w-full bg-background text-foreground flex flex-col items-center justify-center overflow-hidden relative px-4">
+    <div className="min-h-[100dvh] w-full bg-background text-foreground flex flex-col items-center justify-center overflow-hidden relative px-4">
       {currentSong && (
         <audio ref={audioRef} src={currentSong} loop preload="auto" />
       )}
@@ -201,27 +197,27 @@ export default function Vibing() {
             <motion.div
               key="vibes-content"
               className="flex flex-col items-center w-full"
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
             >
               <div className="relative h-72 w-72 md:h-96 md:w-96 flex items-center justify-center mb-8 mt-4">
                 <AnimatePresence mode="wait">
                   {showAngryState ? (
                     <motion.div
                       key="angry"
-                      initial={{ opacity: 0, scale: 0.8 }}
+                      initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.8 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
                       className="text-center z-10"
                     >
-                      <h2 className="text-2xl md:text-4xl font-bold text-red-300 drop-shadow-lg leading-tight">
+                      <h2 className="text-2xl md:text-4xl font-bold text-red-400 drop-shadow-lg leading-tight text-balance">
                         {getAngryMessage()}
                       </h2>
                       <div className="relative w-24 h-24 mx-auto mt-4">
                         <Image
                           src="/avatar/avatar-angry.png"
-                          alt="Angry"
+                          alt="Paused reaction"
                           fill
                           className="object-contain"
                         />
@@ -237,25 +233,22 @@ export default function Vibing() {
                           key={currentImageIndex}
                           initial={{
                             opacity: 0,
-                            scale: 0.8,
-                            filter: "blur(10px)",
+                            scale: 0.96,
                           }}
                           animate={{
                             opacity: 1,
                             scale: 1,
-                            filter: "blur(0px)",
                           }}
                           exit={{
                             opacity: 0,
-                            scale: 1.1,
-                            filter: "blur(10px)",
+                            scale: 0.98,
                           }}
-                          transition={{ duration: 0.8 }}
+                          transition={{ duration: 0.4, ease: "easeOut" }}
                           className="absolute inset-0"
                         >
                           <Image
                             src={cyclingImages[currentImageIndex]}
-                            alt="Vibing Monkey"
+                            alt="Vibing character"
                             fill
                             className="object-contain drop-shadow-2xl"
                             priority
@@ -268,42 +261,50 @@ export default function Vibing() {
               </div>
 
               <motion.div
-                initial={{ y: 20, opacity: 0 }}
+                initial={{ y: 12, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                className="flex items-center gap-6 bg-secondary/30 backdrop-blur-md px-8 py-4 rounded-full border border-white/5 shadow-2xl z-20"
+                className="flex items-center gap-6 bg-secondary/40 backdrop-blur-md px-8 py-4 rounded-full border border-border/60 shadow-xl z-20"
               >
                 <button
+                  type="button"
                   onClick={handleTogglePlayPause}
-                  className="hover:scale-110 transition-transform text-foreground"
+                  aria-label={isPlaying ? "Pause audio" : "Play audio"}
+                  className="hover:text-primary transition-[color,transform] duration-150 ease-out active:scale-[0.96] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
                 >
-                  {isPlaying ? <Pause size={24} /> : <Play size={24} />}
+                  {isPlaying ? <Pause size={22} /> : <Play size={22} />}
                 </button>
-                <div className="w-px h-6 bg-white/10" />
+                <div className="w-px h-6 bg-border/60" aria-hidden="true" />
                 <button
+                  type="button"
                   onClick={() => setIsMuted(!isMuted)}
+                  aria-label={isMuted ? "Unmute audio" : "Mute audio"}
                   className={cn(
-                    "hover:scale-110 transition-transform",
+                    "transition-[color,transform] duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full",
                     isMuted ? "text-muted-foreground" : "text-primary"
                   )}
                 >
-                  {isMuted ? <VolumeX size={24} /> : <Volume2 size={24} />}
+                  {isMuted ? <VolumeX size={22} /> : <Volume2 size={22} />}
                 </button>
                 <button
+                  type="button"
                   onClick={handleChangeSong}
                   disabled={isChangingSong}
-                  className="hover:scale-110 transition-transform disabled:opacity-50"
+                  aria-label="Restart or change track"
+                  className="hover:text-primary transition-[color,transform] duration-150 ease-out enabled:active:scale-[0.96] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
                 >
                   <RotateCcw
-                    size={24}
+                    size={22}
                     className={cn(isChangingSong && "animate-spin")}
                   />
                 </button>
-                <div className="w-px h-6 bg-white/10" />
+                <div className="w-px h-6 bg-border/60" aria-hidden="true" />
                 <button
+                  type="button"
                   onClick={() => setShowSongModal(true)}
-                  className="hover:scale-110 transition-transform text-foreground"
+                  aria-label="Send song recommendation"
+                  className="hover:text-primary transition-[color,transform] duration-150 ease-out active:scale-[0.96] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
                 >
-                  <Send size={24} />
+                  <Send size={22} />
                 </button>
               </motion.div>
             </motion.div>
@@ -312,7 +313,8 @@ export default function Vibing() {
               key="slider-container"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0, y: -20 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
               className="flex flex-col items-center justify-center gap-6 z-10 w-full"
             >
               <div className="w-full max-w-sm flex justify-center">
@@ -323,8 +325,8 @@ export default function Vibing() {
                 />
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-muted-foreground/60">
-                <AlertTriangle className="w-3 h-3" />
+              <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground/70">
+                <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>caution: audio incoming</span>
               </div>
             </motion.div>
@@ -334,31 +336,45 @@ export default function Vibing() {
 
       <AnimatePresence>
         {showSongModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overscroll-contain">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
               className="absolute inset-0 bg-black/60 backdrop-blur-sm"
               onClick={() => setShowSongModal(false)}
             />
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="song-request-title"
+              initial={{ scale: 0.98, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="relative bg-card border border-border/50 p-6 rounded-lg w-full max-w-sm shadow-xl"
+              exit={{ scale: 0.99, opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="relative bg-card border border-border/60 p-6 rounded-xl w-full max-w-sm shadow-xl"
             >
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
-                  Song Request
+                <h3
+                  id="song-request-title"
+                  className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground"
+                >
+                  Song request
                 </h3>
-                <button onClick={() => setShowSongModal(false)}>
+                <button
+                  type="button"
+                  onClick={() => setShowSongModal(false)}
+                  aria-label="Close song request dialog"
+                  className="text-muted-foreground hover:text-foreground transition-colors rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
                   <X size={18} />
                 </button>
               </div>
 
               <Input
                 autoFocus
+                aria-label="Song name or URL"
                 className="w-full"
                 placeholder="Song name or URL..."
                 value={songSuggestion}
@@ -369,13 +385,13 @@ export default function Vibing() {
               <Button
                 onClick={handleSubmitSong}
                 disabled={isSubmitting || !songSuggestion.trim()}
-                className="w-full mt-4 h-12 text-sm font-semibold rounded-lg"
+                className="w-full mt-4 h-11 text-sm font-medium rounded-lg"
               >
                 {isSubmitting
                   ? "Sending..."
                   : submitStatus === "success"
                   ? "Sent!"
-                  : "Send Recommendation"}
+                  : "Send recommendation"}
               </Button>
             </motion.div>
           </div>

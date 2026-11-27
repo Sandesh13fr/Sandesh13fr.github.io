@@ -1,74 +1,77 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Image from "next/image"
-import { motion, AnimatePresence } from "framer-motion"
-import { Send, Loader2, Mail } from "lucide-react"
-import Return from "@/components/ui/Return"
-import { Input } from "@/components/ui/Input"
-import { Button } from "@/components/ui/Button"
+import { useState } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { Send, Loader2, Mail } from "lucide-react";
+import Return from "@/components/ui/Return";
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
-  })
+  });
 
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSuccess, setIsSuccess] = useState(false)
-  const [submitError, setSubmitError] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [errors, setErrors] = useState<{
-    name?: string
-    email?: string
-    message?: string
-  }>({})
+    name?: string;
+    email?: string;
+    message?: string;
+  }>({});
 
   const validate = () => {
-    const newErrors: { name?: string; email?: string; message?: string } = {}
+    const newErrors: { name?: string; email?: string; message?: string } = {};
 
-    if (!formData.name.trim()) newErrors.name = "name is required"
-    if (!formData.message.trim()) newErrors.message = "message cannot be empty"
+    if (!formData.name.trim()) newErrors.name = "name is required";
+    if (!formData.message.trim())
+      newErrors.message = "message cannot be empty";
 
     if (formData.email.trim()) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(formData.email)) {
-        newErrors.email = "please enter a valid email address"
+        newErrors.email = "please enter a valid email address";
       }
     }
 
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!validate()) return
+    e.preventDefault();
+    if (!validate()) return;
 
-    setIsSubmitting(true)
-    setSubmitError("")
+    setIsSubmitting(true);
+    setSubmitError("");
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
-      })
+      });
 
-      if (!res.ok) throw new Error("failed")
+      if (!res.ok) throw new Error("failed");
 
-      setIsSuccess(true)
-      setFormData({ name: "", email: "", message: "" })
-      setErrors({})
+      setIsSuccess(true);
+      setFormData({ name: "", email: "", message: "" });
+      setErrors({});
     } catch {
-      setSubmitError("message could not be sent. please try again or email me directly.")
+      setSubmitError(
+        "message could not be sent. please try again or email me directly."
+      );
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-center px-4 py-12">
+    <div className="min-h-[100dvh] w-full bg-background text-foreground flex flex-col items-center justify-center px-4 py-12">
       <Return href="/" label="return" className="mb-10" />
 
       <form
@@ -78,88 +81,97 @@ export default function ContactForm() {
       >
         <h1 className="sr-only">Contact Sandesh Dawkhar</h1>
 
-        <BotMessage delay={0.1}>
+        <BotMessage delay={0.05}>
           hello. i&apos;m listening. who is this?
         </BotMessage>
 
         <div className="w-full flex flex-col items-end">
-          <UserMessage delay={0.2}>
+          <UserMessage delay={0.12}>
             <Input
               type="text"
+              aria-label="Your name"
               placeholder="your name ..."
               value={formData.name}
               onChange={(e) => {
-                setFormData({ ...formData, name: e.target.value })
-                if (errors.name) setErrors({ ...errors, name: undefined })
+                setFormData({ ...formData, name: e.target.value });
+                if (errors.name) setErrors({ ...errors, name: undefined });
               }}
-              className="h-auto w-full border-none bg-transparent px-0 py-0 text-right text-base shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/40"
-              autoComplete="off"
+              className="h-auto w-full border-none bg-transparent px-0 py-0 text-end text-base shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/50"
+              autoComplete="name"
               disabled={isSuccess}
             />
           </UserMessage>
           {errors.name && (
             <motion.span
-              initial={{ opacity: 0, y: -5 }}
+              role="alert"
+              initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-xs text-red-400 mt-1 mr-2 font-mono"
+              className="text-xs text-red-400 mt-1 me-2 font-mono"
             >
               * {errors.name}
             </motion.span>
           )}
         </div>
 
-        <BotMessage delay={0.3}>where should i send my reply?</BotMessage>
+        <BotMessage delay={0.2}>where should i send my reply?</BotMessage>
 
         <div className="w-full flex flex-col items-end">
-          <UserMessage delay={0.4}>
+          <UserMessage delay={0.28}>
             <div className="flex items-center justify-end gap-3 w-full">
               <Input
                 type="email"
+                aria-label="Your email address (optional)"
                 placeholder="email (optional) ..."
                 value={formData.email}
                 onChange={(e) => {
-                  setFormData({ ...formData, email: e.target.value })
-                  if (errors.email) setErrors({ ...errors, email: undefined })
+                  setFormData({ ...formData, email: e.target.value });
+                  if (errors.email) setErrors({ ...errors, email: undefined });
                 }}
-                className="h-auto w-full border-none bg-transparent px-0 py-0 text-right text-base shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/40"
-                autoComplete="off"
+                className="h-auto w-full border-none bg-transparent px-0 py-0 text-end text-base shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/50"
+                autoComplete="email"
                 disabled={isSuccess}
               />
-              <Mail className="w-4 h-4 text-muted-foreground/50 shrink-0" />
+              <Mail
+                className="w-4 h-4 text-muted-foreground/50 shrink-0"
+                aria-hidden="true"
+              />
             </div>
           </UserMessage>
           {errors.email && (
             <motion.span
-              initial={{ opacity: 0, y: -5 }}
+              role="alert"
+              initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-xs text-red-400 mt-1 mr-2 font-mono"
+              className="text-xs text-red-400 mt-1 me-2 font-mono"
             >
               * {errors.email}
             </motion.span>
           )}
         </div>
 
-        <BotMessage delay={0.5}>alright. what&apos;s on your mind?</BotMessage>
+        <BotMessage delay={0.35}>alright. what&apos;s on your mind?</BotMessage>
 
         <div className="w-full flex flex-col items-end">
-          <UserMessage delay={0.6} className="min-h-[120px]">
+          <UserMessage delay={0.42} className="min-h-[120px]">
             <textarea
+              aria-label="Your message"
               placeholder="write your query ..."
               value={formData.message}
               onChange={(e) => {
-                setFormData({ ...formData, message: e.target.value })
+                setFormData({ ...formData, message: e.target.value });
                 if (errors.message)
-                  setErrors({ ...errors, message: undefined })
+                  setErrors({ ...errors, message: undefined });
               }}
-              className="w-full h-full bg-transparent border-none outline-none text-right resize-none placeholder:text-muted-foreground/40 py-1 text-base font-medium leading-relaxed"
+              className="w-full h-full bg-transparent border-none outline-none text-end resize-none placeholder:text-muted-foreground/50 py-1 text-base font-medium leading-relaxed"
               disabled={isSuccess}
             />
           </UserMessage>
           {errors.message && (
             <motion.span
-              initial={{ opacity: 0, y: -5 }}
+              role="alert"
+              initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-xs text-red-400 mt-1 mr-2 font-mono"
+              className="text-xs text-red-400 mt-1 me-2 font-mono"
             >
               * {errors.message}
             </motion.span>
@@ -175,27 +187,30 @@ export default function ContactForm() {
             </BotMessage>
           ) : (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ delay: 0.7 }}
-              className="flex justify-end mt-4"
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ delay: 0.5, duration: 0.2, ease: "easeOut" }}
+              className="flex justify-end mt-2"
               key="submit-btn"
             >
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="rounded-xl rounded-tr-sm h-14 px-8 text-base shadow-lg shadow-primary/10 gap-3 group"
+                className="rounded-xl rounded-tr-sm h-12 px-7 text-base shadow-md gap-3 group"
               >
                 {isSubmitting ? (
                   <>
                     <span>sending</span>
-                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                   </>
                 ) : (
                   <>
                     <span>send message</span>
-                    <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <Send
+                      className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150"
+                      aria-hidden="true"
+                    />
                   </>
                 )}
               </Button>
@@ -210,7 +225,7 @@ export default function ContactForm() {
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              className="text-right text-xs font-mono text-red-400"
+              className="text-end text-xs font-mono text-red-400"
             >
               {submitError}{" "}
               <a
@@ -224,37 +239,37 @@ export default function ContactForm() {
         </AnimatePresence>
       </form>
     </div>
-  )
+  );
 }
 
 function BotMessage({
   children,
   delay,
 }: {
-  children: React.ReactNode
-  delay: number
+  children: React.ReactNode;
+  delay: number;
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0, x: -12 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ delay, type: "spring", stiffness: 200, damping: 20 }}
+      transition={{ delay, duration: 0.25, ease: "easeOut" }}
       className="flex items-end gap-3 self-start max-w-[90%]"
     >
       <div className="w-11 h-11 shrink-0">
         <Image
           src="/avatar/avatar.png"
-          alt="bot"
+          alt="Sandesh avatar"
           width={44}
           height={44}
           className="object-contain w-full h-full drop-shadow-sm"
         />
       </div>
-      <div className="bg-card/50 border border-border/50 px-5 py-4 rounded-xl rounded-bl-none text-base text-foreground/90 shadow-sm leading-relaxed">
+      <div className="bg-card/60 border border-border/60 px-5 py-3.5 rounded-xl rounded-bl-none text-base text-foreground/90 shadow-sm leading-relaxed">
         {children}
       </div>
     </motion.div>
-  )
+  );
 }
 
 function UserMessage({
@@ -262,28 +277,28 @@ function UserMessage({
   delay,
   className = "",
 }: {
-  children: React.ReactNode
-  delay: number
-  className?: string
+  children: React.ReactNode;
+  delay: number;
+  className?: string;
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: 20 }}
+      initial={{ opacity: 0, x: 12 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ delay, type: "spring", stiffness: 200, damping: 20 }}
+      transition={{ delay, duration: 0.25, ease: "easeOut" }}
       className="self-end max-w-[90%] w-full flex justify-end"
     >
       <div
         className={`
-        bg-primary/5 border border-primary/10 
-        px-5 py-4 rounded-xl rounded-br-none 
+        bg-primary/5 border border-primary/15
+        px-5 py-3.5 rounded-xl rounded-br-none
         text-base text-foreground shadow-sm w-full
-        focus-within:bg-primary/10 focus-within:border-primary/20 transition-colors
+        focus-within:bg-primary/10 focus-within:border-primary/30 transition-colors duration-150
         ${className}
       `}
       >
         {children}
       </div>
     </motion.div>
-  )
+  );
 }

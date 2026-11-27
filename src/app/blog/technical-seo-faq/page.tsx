@@ -1,29 +1,30 @@
 import { Container } from "@/components/common/Container";
+import { Footer } from "@/components/layout/Footer";
 import Return from "@/components/ui/Return";
 import { constructMetadata, siteConfig } from "@/lib/site-config";
 
 const FAQ_ITEMS = [
   {
-    question: "Why should portfolio pages be statically rendered?",
+    question: "Why render portfolio pages on the server?",
     answer:
-      "Static or server-rendered pages let search crawlers index primary content without waiting for client-side JavaScript execution.",
+      "Server-rendered or statically generated HTML lets crawlers and link previews read your project titles, descriptions, and structured data immediately without waiting on client JavaScript.",
   },
   {
-    question: "How many H1 tags should a portfolio page use?",
+    question: "How many H1 tags should a page use?",
     answer:
-      "Use one clear H1 per page to establish the main topic, then use H2 and H3 for supporting sections.",
+      "Stick to one H1 per page for the primary title, then step down through H2 and H3 for sections and individual items.",
   },
   {
-    question: "Do project pages need structured data?",
+    question: "What schema works well for engineering case studies?",
     answer:
-      "Yes. Project pages benefit from SoftwareSourceCode or CreativeWork schema to clarify what was built, by whom, and where code lives.",
+      "SoftwareSourceCode works well for technical projects because it links the repository, programming languages, author, and canonical URL in a single block.",
   },
 ];
 
 export const metadata = constructMetadata({
-  title: "Technical SEO FAQ for Developer Portfolios | Sandesh Dawkhar",
+  title: "Technical SEO Notes for Developer Portfolios | Sandesh Dawkhar",
   description:
-    "Starter blog post covering technical SEO basics for developer portfolios, including heading structure, metadata, and structured data.",
+    "Short notes on technical SEO for developer portfolios, covering server rendering, heading hierarchy, canonical tags, and structured data.",
   pathname: "/blog/technical-seo-faq",
   type: "article",
 });
@@ -43,7 +44,7 @@ export default function TechnicalSeoFaqPage() {
   };
 
   return (
-    <Container className="space-y-8">
+    <Container className="space-y-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -51,20 +52,22 @@ export default function TechnicalSeoFaqPage() {
 
       <Return href="/" label="home" />
 
-      <article className="space-y-5">
+      <article className="space-y-8 max-w-[65ch]">
         <header className="space-y-2">
-          <h1 className="text-2xl md:text-3xl font-medium tracking-tight text-foreground">
-            Technical SEO FAQ for Developer Portfolios
+          <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground text-balance">
+            Technical SEO notes for developer portfolios
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Practical checklist for crawlability, metadata, and schema.
+          <p className="text-sm md:text-base text-muted-foreground leading-relaxed text-pretty">
+            A quick reference on the metadata, heading hierarchy, and schema
+            setup behind this Next.js portfolio.
           </p>
         </header>
 
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          This starter post captures the minimum technical SEO baseline for a
-          software engineer portfolio: clean heading hierarchy, canonical tags,
-          indexable project pages, and structured data.
+        <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+          Most developer portfolios fail search indexing for mundane reasons:
+          client-only rendering, missing canonical URLs, or vague page titles
+          like &quot;Home&quot;. Fixing the basics in Next.js App Router takes
+          very little code once a shared metadata helper is in place.
         </p>
 
         <section className="space-y-4" aria-labelledby="faq-heading">
@@ -72,22 +75,24 @@ export default function TechnicalSeoFaqPage() {
             id="faq-heading"
             className="text-sm font-mono uppercase tracking-wider text-muted-foreground"
           >
-            FAQ
+            Questions and answers
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-5">
             {FAQ_ITEMS.map((item) => (
-              <div key={item.question} className="space-y-1">
-                <h3 className="text-base font-medium text-foreground">{item.question}</h3>
-                <p className="text-sm text-muted-foreground">{item.answer}</p>
+              <div key={item.question} className="space-y-1.5">
+                <h3 className="text-base font-medium text-foreground text-balance">
+                  {item.question}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+                  {item.answer}
+                </p>
               </div>
             ))}
           </div>
         </section>
-
-        <p className="text-xs text-muted-foreground/70">
-          Canonical URL: {siteConfig.url}/blog/technical-seo-faq
-        </p>
       </article>
+
+      <Footer />
     </Container>
   );
 }

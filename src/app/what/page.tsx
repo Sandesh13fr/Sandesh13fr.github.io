@@ -2,16 +2,16 @@ import { constructMetadata } from "@/lib/site-config";
 import Vibing from "../../components/vibe/Vibing";
 
 export const metadata = constructMetadata({
-  title: "What Im Doing | Sandesh Dawkhar",
+  title: "What I'm Doing | Sandesh Dawkhar",
   description:
-    "What Sandesh is building, learning, and exploring—projects, experiments, and updates.",
+    "Take a break, play a track, or send a song recommendation on Sandesh Dawkhar's portfolio.",
   pathname: "/what",
 });
 
 export default function WhatPage() {
   return (
     <>
-      <h1 className="sr-only">What Im Doing</h1>
+      <h1 className="sr-only">What I&apos;m Doing</h1>
       <Vibing />
     </>
   );

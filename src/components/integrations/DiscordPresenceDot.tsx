@@ -1,50 +1,53 @@
-"use client"
+"use client";
 
-import { motion, AnimatePresence } from "framer-motion"
-import { cn } from "@/lib/utils"
-import { useState } from "react"
-import { IoMdMoon } from "react-icons/io"
+import { motion, AnimatePresence } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { IoMdMoon } from "react-icons/io";
 
-export type DiscordPresence = "online" | "idle" | "dnd" | "offline"
+export type DiscordPresence = "online" | "idle" | "dnd" | "offline";
 
 interface StatusConfig {
-  color: string
-  label: string
+  color: string;
+  label: string;
 }
 
 const STATUS_MAP: Record<string, StatusConfig> = {
   online: {
-    color: "bg-green-500",
-    label: "Active now",
+    color: "bg-emerald-500",
+    label: "Online",
   },
   idle: {
-    color: "text-[#f0b232]",
+    color: "text-amber-400",
     label: "Idle",
   },
   dnd: {
     color: "bg-red-500",
-    label: "Do Not Disturb",
+    label: "In focus mode",
   },
   offline: {
-    color: "bg-zinc-300 dark:bg-zinc-600",
-    label: "Developing... 🌟",
+    color: "bg-zinc-400 dark:bg-zinc-600",
+    label: "Offline",
   },
-}
+};
 
 interface DiscordPresenceDotProps {
-  status: string | null
-  className?: string
+  status: string | null;
+  className?: string;
 }
 
-export default function DiscordPresenceDot({ status, className }: DiscordPresenceDotProps) {
-  const [isHovered, setIsHovered] = useState(false)
-  
-  const safeStatus = (status || "offline") as DiscordPresence
-  const config = STATUS_MAP[safeStatus] || STATUS_MAP.offline
-  const isIdle = safeStatus === "idle"
+export default function DiscordPresenceDot({
+  status,
+  className,
+}: DiscordPresenceDotProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const safeStatus = (status || "offline") as DiscordPresence;
+  const config = STATUS_MAP[safeStatus] || STATUS_MAP.offline;
+  const isIdle = safeStatus === "idle";
 
   return (
-    <div 
+    <div
       className="relative flex items-center justify-center"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -52,16 +55,15 @@ export default function DiscordPresenceDot({ status, className }: DiscordPresenc
       <AnimatePresence>
         {isHovered && (
           <motion.div
-            initial={{ opacity: 0, y: 5, scale: 0.9 }}
+            initial={{ opacity: 0, y: 4, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 5, scale: 0.9 }}
-            transition={{ duration: 0.2 }}
-            className="absolute -top-10 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap"
+            exit={{ opacity: 0, y: 4, scale: 0.96 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="absolute -top-9 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap origin-bottom"
           >
-            <div className="bg-popover text-popover-foreground border border-primary/20 text-[10px] font-bold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-md">
+            <div className="bg-popover text-popover-foreground border border-border text-[11px] font-mono font-medium px-2.5 py-1 rounded-md shadow-md">
               {config.label}
             </div>
-            <div className="w-2 h-2 bg-popover border-r border-b border-primary/20 rotate-45 absolute -bottom-1 left-1/2 -translate-x-1/2 -z-10" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -71,28 +73,30 @@ export default function DiscordPresenceDot({ status, className }: DiscordPresenc
           key="idle"
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 400, damping: 26 }}
+          transition={{ type: "spring", duration: 0.3, bounce: 0 }}
           className={cn(
-            "relative z-20 flex items-center justify-center -rotate-[15deg] bg-background rounded-full cursor-help",
+            "relative z-20 flex items-center justify-center -rotate-[15deg] bg-background rounded-full",
             config.color,
-            className 
+            className
           )}
+          aria-label={`Discord status: ${config.label}`}
         >
-           <IoMdMoon className="w-[85%] h-[85%]" />
+          <IoMdMoon className="w-[85%] h-[85%]" aria-hidden="true" />
         </motion.div>
       ) : (
         <motion.div
           key={safeStatus}
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 400, damping: 26 }}
+          transition={{ type: "spring", duration: 0.3, bounce: 0 }}
           className={cn(
-            "rounded-full border-background shadow-sm cursor-help",
+            "rounded-full border-background shadow-sm",
             config.color,
             className
           )}
+          aria-label={`Discord status: ${config.label}`}
         />
       )}
     </div>
-  )
+  );
 }
